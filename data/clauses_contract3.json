@@ -1,0 +1,77 @@
+[
+  {
+    "clause_id": "0.0",
+    "page": 1,
+    "text": "EMPLOYMENT AGREEMENT This Employment Agreement is made on 1st April 2026 between: Employer: Nexus Analytics Pvt Ltd, Bengaluru (\"Employer\") Employee: Krishna Popat, Noida (\"Employee\")"
+  },
+  {
+    "clause_id": "1.1",
+    "page": 1,
+    "text": "The Employee is hired as Junior Machine Learning Engineer."
+  },
+  {
+    "clause_id": "1.2",
+    "page": 1,
+    "text": "The Employee shall report to the Lead Data Scientist and work 40 hours per week."
+  },
+  {
+    "clause_id": "2.1",
+    "page": 1,
+    "text": "The annual base salary is Rs. 9,60,000 payable monthly."
+  },
+  {
+    "clause_id": "2.2",
+    "page": 1,
+    "text": "A performance bonus of up to 15% of annual salary may be granted."
+  },
+  {
+    "clause_id": "2.3",
+    "page": 1,
+    "text": "The Employer shall deduct applicable income tax at source."
+  },
+  {
+    "clause_id": "3.1",
+    "page": 1,
+    "text": "The first 6 months are a probation period."
+  },
+  {
+    "clause_id": "3.2",
+    "page": 1,
+    "text": "During probation, either party may terminate with 15 days written notice."
+  },
+  {
+    "clause_id": "3.3",
+    "page": 1,
+    "text": "After probation, termination requires 60 days written notice."
+  },
+  {
+    "clause_id": "4.1",
+    "page": 1,
+    "text": "All code, models, and datasets created during employment belong to the Employer."
+  },
+  {
+    "clause_id": "4.2",
+    "page": 1,
+    "text": "The Employee shall not disclose trade secrets for 2 years after leaving."
+  },
+  {
+    "clause_id": "5.1",
+    "page": 1,
+    "text": "The Employee is entitled to 24 paid annual leave days."
+  },
+  {
+    "clause_id": "5.2",
+    "page": 1,
+    "text": "Sick leave up to 12 days per year is fully paid. 6. Non-Compete"
+  },
+  {
+    "clause_id": "6.1",
+    "page": 1,
+    "text": "The Employee shall not join a direct competitor for 6 months after termination."
+  },
+  {
+    "clause_id": "7.1",
+    "page": 1,
+    "text": "Governed by the laws of India; exclusive jurisdiction in Bengaluru courts."
+  }
+]

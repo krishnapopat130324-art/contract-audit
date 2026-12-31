@@ -1,0 +1,77 @@
+[
+  {
+    "clause_id": "0.0",
+    "page": 1,
+    "text": "SOFTWARE DEVELOPMENT & NON-DISCLOSURE AGREEMENT This Agreement is made on 15th March 2026 between: Client: TechNova Solutions Pvt Ltd, Mumbai (\"Client\") Developer: Krishna Popat, Noida (\"Developer\")"
+  },
+  {
+    "clause_id": "1.1",
+    "page": 1,
+    "text": "The Developer shall design and build a web application with login, dashboard, and payment integration."
+  },
+  {
+    "clause_id": "1.2",
+    "page": 1,
+    "text": "Any additional features outside Section 1.1 require a separate written change order."
+  },
+  {
+    "clause_id": "2.1",
+    "page": 1,
+    "text": "The total project fee is Rs. 1,20,000, payable in three milestones of Rs. 40,000 each."
+  },
+  {
+    "clause_id": "2.2",
+    "page": 1,
+    "text": "The Client shall pay each invoice within 14 days of receipt."
+  },
+  {
+    "clause_id": "2.3",
+    "page": 1,
+    "text": "Late payment beyond 14 days shall incur interest of 2% per month."
+  },
+  {
+    "clause_id": "3.1",
+    "page": 1,
+    "text": "The Developer shall keep all Client source code, user data, and business plans strictly confidential."
+  },
+  {
+    "clause_id": "3.2",
+    "page": 1,
+    "text": "This confidentiality obligation survives for 3 years after project completion."
+  },
+  {
+    "clause_id": "4.1",
+    "page": 1,
+    "text": "Upon full payment, all intellectual property rights in the deliverable shall transfer to the Client."
+  },
+  {
+    "clause_id": "4.2",
+    "page": 1,
+    "text": "The Developer retains ownership of pre-existing tools and reusable libraries."
+  },
+  {
+    "clause_id": "5.1",
+    "page": 1,
+    "text": "Either party may terminate with 30 days' written notice."
+  },
+  {
+    "clause_id": "5.2",
+    "page": 1,
+    "text": "If the Client terminates without cause, the Client shall pay for all work completed up to that date."
+  },
+  {
+    "clause_id": "6.1",
+    "page": 1,
+    "text": "The Developer warrants the software will be free from major defects for 90 days after delivery."
+  },
+  {
+    "clause_id": "6.2",
+    "page": 1,
+    "text": "The Developer's total liability shall not exceed the total fees paid under this Agreement."
+  },
+  {
+    "clause_id": "7.1",
+    "page": 1,
+    "text": "This Agreement is governed by the laws of India, with exclusive jurisdiction in Mumbai courts. SIGNATURES CLIENT DEVELOPER Signature: __________________________ Signature: __________________________ Name: ______________________________ Name: Krishna Popat For: TechNova Solutions Pvt Ltd Date: ______________________________ Date: ______________________________"
+  }
+]

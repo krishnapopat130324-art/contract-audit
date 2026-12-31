@@ -1,0 +1,57 @@
+[
+  {
+    "clause_id": "0.0",
+    "page": 1,
+    "text": "PERSONAL LOAN AGREEMENT This Loan Agreement is made on 10th May 2026 between: Lender: Apex Finance Ltd, Delhi (\"Lender\") Borrower: Krishna Popat, Noida (\"Borrower\")"
+  },
+  {
+    "clause_id": "1.1",
+    "page": 1,
+    "text": "The Lender agrees to lend Rs. 3,00,000 to the Borrower."
+  },
+  {
+    "clause_id": "1.2",
+    "page": 1,
+    "text": "The loan amount shall be disbursed in a single tranche within 3 business days."
+  },
+  {
+    "clause_id": "2.1",
+    "page": 1,
+    "text": "The annual interest rate is 12% per annum on reducing balance."
+  },
+  {
+    "clause_id": "2.2",
+    "page": 1,
+    "text": "The loan tenure is 24 months with 24 equal monthly installments."
+  },
+  {
+    "clause_id": "3.1",
+    "page": 1,
+    "text": "The Borrower may prepay the loan after 6 months with a 2% prepayment fee."
+  },
+  {
+    "clause_id": "3.2",
+    "page": 1,
+    "text": "Late installment payment beyond 7 days attracts a penalty of Rs. 300 per day."
+  },
+  {
+    "clause_id": "4.1",
+    "page": 1,
+    "text": "If 3 consecutive installments are missed, the entire outstanding becomes immediately due."
+  },
+  {
+    "clause_id": "4.2",
+    "page": 1,
+    "text": "The Lender may report default to credit bureaus."
+  },
+  {
+    "clause_id": "5.1",
+    "page": 1,
+    "text": "The Borrower shall maintain loan protection insurance until full repayment."
+  },
+  {
+    "clause_id": "6.1",
+    "page": 1,
+    "text": "Governed by Indian law; exclusive jurisdiction in Delhi courts."
+  }
+]

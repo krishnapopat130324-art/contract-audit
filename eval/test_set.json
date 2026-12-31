@@ -1,0 +1,1402 @@
+[
+  {
+    "id": 1,
+    "contract": "contract1",
+    "question": "What is the monthly rent?",
+    "model_answer": "The monthly rent is Rs. 18,000.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 2,
+    "contract": "contract1",
+    "question": "When is rent due?",
+    "model_answer": "Rent is payable on or before the 5th day of each calendar month.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 3,
+    "contract": "contract1",
+    "question": "What is the security deposit?",
+    "model_answer": "The security deposit is Rs. 54,000.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 4,
+    "contract": "contract1",
+    "question": "When must the deposit be refunded?",
+    "model_answer": "The deposit shall be refunded within 30 days of vacating the Premises.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 5,
+    "contract": "contract1",
+    "question": "What is the late fee?",
+    "model_answer": "Late payment beyond the 5th day attracts a late fee of Rs. 500 per day.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 6,
+    "contract": "contract1",
+    "question": "Can the tenant sublet the premises?",
+    "model_answer": "The Tenant shall not sublet the Premises without the Landlord's prior written consent.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 7,
+    "contract": "contract1",
+    "question": "How much notice is needed to terminate?",
+    "model_answer": "Either party may terminate by giving two months' written notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 8,
+    "contract": "contract1",
+    "question": "What if tenant fails to pay for two months?",
+    "model_answer": "The Landlord may terminate the Agreement immediately.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 9,
+    "contract": "contract1",
+    "question": "How many hours notice before inspection?",
+    "model_answer": "The Landlord may enter for inspection with 24 hours prior notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 10,
+    "contract": "contract1",
+    "question": "Which courts have jurisdiction?",
+    "model_answer": "The courts at Noida, Uttar Pradesh have exclusive jurisdiction.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 11,
+    "contract": "contract1",
+    "question": "What is the monthly rent?",
+    "model_answer": "The monthly rent is Rs. 25,000.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 12,
+    "contract": "contract1",
+    "question": "Can tenant keep pets?",
+    "model_answer": "The tenant must pay an extra Rs. 5,000 pet deposit.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 13,
+    "contract": "contract1",
+    "question": "Is free Wi-Fi provided?",
+    "model_answer": "The landlord shall provide free high-speed Wi-Fi.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 14,
+    "contract": "contract1",
+    "question": "Can tenant paint the walls?",
+    "model_answer": "Structural changes require Landlord's written permission.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 15,
+    "contract": "contract1",
+    "question": "Who pays electricity bills?",
+    "model_answer": "All utility bills including electricity shall be paid by the Tenant.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 16,
+    "contract": "contract1",
+    "question": "What is the notice period for breach remedy?",
+    "model_answer": "The Landlord may issue a written notice to remedy the breach within 15 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 17,
+    "contract": "contract1",
+    "question": "Can landlord enter without notice?",
+    "model_answer": "In emergency, the Landlord may enter without prior notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 18,
+    "contract": "contract1",
+    "question": "What is the deposit deduction if tenant vacates without notice?",
+    "model_answer": "The landlord may deduct one month's rent from the security deposit.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 19,
+    "contract": "contract1",
+    "question": "What is the lease duration?",
+    "model_answer": "The lease is for 11 months ending 31st December 2026.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 20,
+    "contract": "contract1",
+    "question": "What is the penalty for late rent?",
+    "model_answer": "Late payment attracts a penalty of Rs. 1,000 per day.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 21,
+    "contract": "contract1",
+    "question": "How much are minor repair costs capped at?",
+    "model_answer": "The Tenant is responsible for minor repairs costing up to Rs. 1,000.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 22,
+    "contract": "contract1",
+    "question": "Who handles plumbing and electrical wiring?",
+    "model_answer": "The Landlord shall be responsible for major repairs to plumbing and electrical wiring.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 23,
+    "contract": "contract1",
+    "question": "What is the rent renewal term?",
+    "model_answer": "The lease is automatically renewed for 5 years.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 24,
+    "contract": "contract1",
+    "question": "Is a swimming pool included?",
+    "model_answer": "The tenant has access to a free swimming pool.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 25,
+    "contract": "contract1",
+    "question": "Which law governs the agreement?",
+    "model_answer": "This Agreement shall be governed by the laws of India.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 26,
+    "contract": "contract1",
+    "question": "How many months is the lease for?",
+    "model_answer": "The lease is for 11 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 27,
+    "contract": "contract1",
+    "question": "What is the late payment daily fee?",
+    "model_answer": "Late payment incurs a daily fee of Rs. 500.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 28,
+    "contract": "contract1",
+    "question": "Can the tenant use the flat for commercial activity?",
+    "model_answer": "The Tenant shall not use the Premises for any commercial or illegal activity.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 29,
+    "contract": "contract1",
+    "question": "How long to refund security deposit?",
+    "model_answer": "The deposit is refunded within 30 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 30,
+    "contract": "contract1",
+    "question": "What is the security deposit amount?",
+    "model_answer": "The security deposit is Rs. 80,000.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 31,
+    "contract": "contract1",
+    "question": "Does the contract mention parking?",
+    "model_answer": "A dedicated covered car parking space is included.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 32,
+    "contract": "contract1",
+    "question": "How many bedrooms are in the premises?",
+    "model_answer": "The premises has two bedrooms, one kitchen, and one bathroom.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 33,
+    "contract": "contract1",
+    "question": "Who is the landlord?",
+    "model_answer": "Mr. Rajesh Sharma is the Landlord.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 34,
+    "contract": "contract1",
+    "question": "Who is the tenant?",
+    "model_answer": "Ms. Priya Verma is the Tenant.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 35,
+    "contract": "contract1",
+    "question": "What is the late notice deduction?",
+    "model_answer": "The landlord may deduct two months' rent from the security deposit.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 36,
+    "contract": "contract1",
+    "question": "Are utility bills included in rent?",
+    "model_answer": "All utility bills shall be paid by the Tenant.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 37,
+    "contract": "contract1",
+    "question": "Is subletting allowed with written consent?",
+    "model_answer": "The Tenant shall not sublet without prior written consent.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 38,
+    "contract": "contract1",
+    "question": "When does the lease commence?",
+    "model_answer": "The lease commences on 1st February 2026.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 39,
+    "contract": "contract1",
+    "question": "Is there a gym in the building?",
+    "model_answer": "The tenant gets free gym membership.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 40,
+    "contract": "contract1",
+    "question": "What happens on breach?",
+    "model_answer": "The Landlord may issue notice to remedy breach within 15 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 41,
+    "contract": "contract2",
+    "question": "What is the total project fee?",
+    "model_answer": "The total project fee is Rs. 1,20,000.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 42,
+    "contract": "contract2",
+    "question": "How many milestones?",
+    "model_answer": "Payment is in three milestones of Rs. 40,000 each.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 43,
+    "contract": "contract2",
+    "question": "Invoice payment days?",
+    "model_answer": "The Client shall pay each invoice within 14 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 44,
+    "contract": "contract2",
+    "question": "Late payment interest?",
+    "model_answer": "Late payment beyond 14 days incurs 2% monthly interest.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 45,
+    "contract": "contract2",
+    "question": "Confidentiality duration?",
+    "model_answer": "Confidentiality survives for 3 years after completion.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 46,
+    "contract": "contract2",
+    "question": "IP transfer condition?",
+    "model_answer": "Upon full payment, all IP rights transfer to the Client.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 47,
+    "contract": "contract2",
+    "question": "Who owns reusable libraries?",
+    "model_answer": "The Developer retains ownership of pre-existing tools and reusable libraries.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 48,
+    "contract": "contract2",
+    "question": "Termination notice?",
+    "model_answer": "Either party may terminate with 30 days written notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 49,
+    "contract": "contract2",
+    "question": "Without cause termination payment?",
+    "model_answer": "The Client shall pay for all work completed up to that date.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 50,
+    "contract": "contract2",
+    "question": "Warranty period?",
+    "model_answer": "The Developer warrants the software is free from major defects for 90 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 51,
+    "contract": "contract2",
+    "question": "Maximum liability?",
+    "model_answer": "Liability shall not exceed the total fees paid.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 52,
+    "contract": "contract2",
+    "question": "Jurisdiction courts?",
+    "model_answer": "Exclusive jurisdiction lies with Mumbai courts.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 53,
+    "contract": "contract2",
+    "question": "Total project fee?",
+    "model_answer": "The total project fee is Rs. 2,50,000.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 54,
+    "contract": "contract2",
+    "question": "Warranty days?",
+    "model_answer": "The warranty period is 180 days.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 55,
+    "contract": "contract2",
+    "question": "Termination notice period?",
+    "model_answer": "Termination requires 60 days written notice.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 56,
+    "contract": "contract2",
+    "question": "Non-compete clause?",
+    "model_answer": "The Developer cannot work for competitors for 2 years.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 57,
+    "contract": "contract2",
+    "question": "Client provides laptop?",
+    "model_answer": "The Client shall provide a high-end laptop and monitor.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 58,
+    "contract": "contract2",
+    "question": "Scope features?",
+    "model_answer": "The Developer shall build login, dashboard, and payment integration.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 59,
+    "contract": "contract2",
+    "question": "Extra features handling?",
+    "model_answer": "Additional features outside Section 1.1 require a written change order.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 60,
+    "contract": "contract2",
+    "question": "Confidential data types?",
+    "model_answer": "Client source code, user data, and business plans must stay confidential.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 61,
+    "contract": "contract2",
+    "question": "Confidentiality period 5 years?",
+    "model_answer": "Confidentiality survives for 5 years after completion.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 62,
+    "contract": "contract2",
+    "question": "Late interest 10%?",
+    "model_answer": "Late payment incurs interest of 10% per month.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 63,
+    "contract": "contract2",
+    "question": "Pre-existing libraries ownership?",
+    "model_answer": "The Developer retains ownership of pre-existing tools and reusable libraries.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 64,
+    "contract": "contract2",
+    "question": "Travel reimbursement?",
+    "model_answer": "The Client shall reimburse all travel and hotel expenses.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 65,
+    "contract": "contract2",
+    "question": "Governing country?",
+    "model_answer": "This Agreement is governed by the laws of India.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 66,
+    "contract": "contract2",
+    "question": "Client name?",
+    "model_answer": "TechNova Solutions Pvt Ltd is the Client.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 67,
+    "contract": "contract2",
+    "question": "Developer name?",
+    "model_answer": "Krishna Popat is the Developer.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 68,
+    "contract": "contract2",
+    "question": "Agreement date?",
+    "model_answer": "The agreement is made on 15th March 2026.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 69,
+    "contract": "contract2",
+    "question": "Milestone amount?",
+    "model_answer": "Each milestone is Rs. 40,000.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 70,
+    "contract": "contract2",
+    "question": "Milestone amount 50,000?",
+    "model_answer": "Each milestone is Rs. 50,000.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 71,
+    "contract": "contract2",
+    "question": "Invoice days 30?",
+    "model_answer": "Invoices are payable within 30 days.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 72,
+    "contract": "contract2",
+    "question": "Confidentiality 3 years?",
+    "model_answer": "Confidentiality survives for 3 years.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 73,
+    "contract": "contract2",
+    "question": "IP transfer before payment?",
+    "model_answer": "All IP transfers before payment.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 74,
+    "contract": "contract2",
+    "question": "Termination 30 days?",
+    "model_answer": "Either party may terminate with 30 days notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 75,
+    "contract": "contract2",
+    "question": "Warranty 90 days?",
+    "model_answer": "Warranty is 90 days after delivery.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 76,
+    "contract": "contract2",
+    "question": "Liability cap?",
+    "model_answer": "Total liability shall not exceed total fees paid.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 77,
+    "contract": "contract2",
+    "question": "Mumbai courts?",
+    "model_answer": "Exclusive jurisdiction is in Mumbai courts.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 78,
+    "contract": "contract2",
+    "question": "Free hosting included?",
+    "model_answer": "Free cloud hosting for 1 year is included.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 79,
+    "contract": "contract2",
+    "question": "Source code confidentiality?",
+    "model_answer": "Source code must be kept strictly confidential.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 80,
+    "contract": "contract2",
+    "question": "Change order requirement?",
+    "model_answer": "Additional features require a separate written change order.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 81,
+    "contract": "contract3",
+    "question": "Job title?",
+    "model_answer": "The Employee is hired as Junior Machine Learning Engineer.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 82,
+    "contract": "contract3",
+    "question": "Weekly working hours?",
+    "model_answer": "The Employee shall work 40 hours per week.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 83,
+    "contract": "contract3",
+    "question": "Annual base salary?",
+    "model_answer": "The annual base salary is Rs. 9,60,000.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 84,
+    "contract": "contract3",
+    "question": "Performance bonus?",
+    "model_answer": "A performance bonus of up to 15% may be granted.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 85,
+    "contract": "contract3",
+    "question": "Probation length?",
+    "model_answer": "The first 6 months are a probation period.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 86,
+    "contract": "contract3",
+    "question": "Probation notice?",
+    "model_answer": "During probation, either party may terminate with 15 days written notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 87,
+    "contract": "contract3",
+    "question": "Post-probation notice?",
+    "model_answer": "After probation, termination requires 60 days written notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 88,
+    "contract": "contract3",
+    "question": "Who owns code created?",
+    "model_answer": "All code, models, and datasets created during employment belong to the Employer.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 89,
+    "contract": "contract3",
+    "question": "Trade secret non-disclosure?",
+    "model_answer": "The Employee shall not disclose trade secrets for 2 years after leaving.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 90,
+    "contract": "contract3",
+    "question": "Annual leave days?",
+    "model_answer": "The Employee is entitled to 24 paid annual leave days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 91,
+    "contract": "contract3",
+    "question": "Sick leave days?",
+    "model_answer": "Sick leave up to 12 days per year is fully paid.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 92,
+    "contract": "contract3",
+    "question": "Non-compete duration?",
+    "model_answer": "The Employee shall not join a direct competitor for 6 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 93,
+    "contract": "contract3",
+    "question": "Governing courts?",
+    "model_answer": "Exclusive jurisdiction lies in Bengaluru courts.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 94,
+    "contract": "contract3",
+    "question": "Salary wrong amount?",
+    "model_answer": "The annual base salary is Rs. 15,00,000.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 95,
+    "contract": "contract3",
+    "question": "Notice 30 days?",
+    "model_answer": "Termination requires 30 days written notice.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 96,
+    "contract": "contract3",
+    "question": "Probation 12 months?",
+    "model_answer": "The probation period is 12 months.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 97,
+    "contract": "contract3",
+    "question": "Leave 30 days?",
+    "model_answer": "Annual leave is 30 paid days.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 98,
+    "contract": "contract3",
+    "question": "Stock options?",
+    "model_answer": "The Employee receives 5,000 stock options.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 99,
+    "contract": "contract3",
+    "question": "Work from home?",
+    "model_answer": "The Employee may work fully remotely.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 100,
+    "contract": "contract3",
+    "question": "Reporting manager?",
+    "model_answer": "The Employee shall report to the Lead Data Scientist.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 101,
+    "contract": "contract3",
+    "question": "Work hours 50?",
+    "model_answer": "The Employee shall work 50 hours per week.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 102,
+    "contract": "contract3",
+    "question": "Bonus 15%?",
+    "model_answer": "Performance bonus is up to 15%.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 103,
+    "contract": "contract3",
+    "question": "Trade secret 5 years?",
+    "model_answer": "Non-disclosure lasts 5 years.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 104,
+    "contract": "contract3",
+    "question": "Non-compete 1 year?",
+    "model_answer": "Non-compete lasts 12 months.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 105,
+    "contract": "contract3",
+    "question": "Sick leave 12?",
+    "model_answer": "Sick leave up to 12 days per year.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 106,
+    "contract": "contract3",
+    "question": "Annual leave 24?",
+    "model_answer": "Annual leave is 24 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 107,
+    "contract": "contract3",
+    "question": "Probation notice 15?",
+    "model_answer": "Probation notice is 15 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 108,
+    "contract": "contract3",
+    "question": "Post probation 60?",
+    "model_answer": "Post probation notice is 60 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 109,
+    "contract": "contract3",
+    "question": "Tax deduction?",
+    "model_answer": "Employer shall deduct applicable income tax at source.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 110,
+    "contract": "contract3",
+    "question": "Relocation allowance?",
+    "model_answer": "The Employer provides Rs. 50,000 relocation allowance.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 111,
+    "contract": "contract3",
+    "question": "Employer name?",
+    "model_answer": "Nexus Analytics Pvt Ltd is the Employer.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 112,
+    "contract": "contract3",
+    "question": "Employee name?",
+    "model_answer": "Krishna Popat is the Employee.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 113,
+    "contract": "contract3",
+    "question": "Start date?",
+    "model_answer": "The agreement is made on 1st April 2026.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 114,
+    "contract": "contract3",
+    "question": "Code ownership Employer?",
+    "model_answer": "All code created during employment belongs to the Employer.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 115,
+    "contract": "contract3",
+    "question": "Datasets ownership Employee?",
+    "model_answer": "Datasets belong to the Employee.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 116,
+    "contract": "contract3",
+    "question": "Bonus 25%?",
+    "model_answer": "Performance bonus is up to 25%.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 117,
+    "contract": "contract3",
+    "question": "Non-compete 6 months?",
+    "model_answer": "Non-compete is for 6 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 118,
+    "contract": "contract3",
+    "question": "Bengaluru courts?",
+    "model_answer": "Jurisdiction is in Bengaluru courts.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 119,
+    "contract": "contract3",
+    "question": "Health insurance?",
+    "model_answer": "Free family health insurance is provided.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 120,
+    "contract": "contract3",
+    "question": "Probation 6 months?",
+    "model_answer": "Probation is 6 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 121,
+    "contract": "contract4",
+    "question": "Loan amount?",
+    "model_answer": "The Lender agrees to lend Rs. 3,00,000.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 122,
+    "contract": "contract4",
+    "question": "Disbursement days?",
+    "model_answer": "The loan is disbursed within 3 business days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 123,
+    "contract": "contract4",
+    "question": "Interest rate?",
+    "model_answer": "The annual interest rate is 12% per annum.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 124,
+    "contract": "contract4",
+    "question": "Loan tenure?",
+    "model_answer": "The loan tenure is 24 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 125,
+    "contract": "contract4",
+    "question": "Monthly installments?",
+    "model_answer": "There are 24 equal monthly installments.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 126,
+    "contract": "contract4",
+    "question": "Prepayment fee?",
+    "model_answer": "Prepayment after 6 months has a 2% fee.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 127,
+    "contract": "contract4",
+    "question": "Late penalty?",
+    "model_answer": "Late installment beyond 7 days attracts Rs. 300 per day.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 128,
+    "contract": "contract4",
+    "question": "Default trigger?",
+    "model_answer": "If 3 consecutive installments are missed, entire outstanding becomes due.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 129,
+    "contract": "contract4",
+    "question": "Credit bureau reporting?",
+    "model_answer": "The Lender may report default to credit bureaus.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 130,
+    "contract": "contract4",
+    "question": "Insurance requirement?",
+    "model_answer": "The Borrower shall maintain loan protection insurance.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 131,
+    "contract": "contract4",
+    "question": "Jurisdiction?",
+    "model_answer": "Exclusive jurisdiction is in Delhi courts.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 132,
+    "contract": "contract4",
+    "question": "Loan amount wrong?",
+    "model_answer": "The Lender agrees to lend Rs. 5,00,000.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 133,
+    "contract": "contract4",
+    "question": "Interest 15%?",
+    "model_answer": "Interest rate is 15% per annum.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 134,
+    "contract": "contract4",
+    "question": "Tenure 36 months?",
+    "model_answer": "Loan tenure is 36 months.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 135,
+    "contract": "contract4",
+    "question": "Late fee 500?",
+    "model_answer": "Late penalty is Rs. 500 per day.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 136,
+    "contract": "contract4",
+    "question": "Processing fee?",
+    "model_answer": "A processing fee of 1% is charged.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 137,
+    "contract": "contract4",
+    "question": "Collateral required?",
+    "model_answer": "The Borrower must pledge gold as collateral.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 138,
+    "contract": "contract4",
+    "question": "Lender name?",
+    "model_answer": "Apex Finance Ltd is the Lender.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 139,
+    "contract": "contract4",
+    "question": "Borrower name?",
+    "model_answer": "Krishna Popat is the Borrower.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 140,
+    "contract": "contract4",
+    "question": "Agreement date?",
+    "model_answer": "The agreement is made on 10th May 2026.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 141,
+    "contract": "contract4",
+    "question": "Single tranche?",
+    "model_answer": "The loan is disbursed in a single tranche.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 142,
+    "contract": "contract4",
+    "question": "Reducing balance?",
+    "model_answer": "Interest is on reducing balance.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 143,
+    "contract": "contract4",
+    "question": "Prepayment after 6 months?",
+    "model_answer": "Prepayment is allowed after 6 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 144,
+    "contract": "contract4",
+    "question": "Default 2 missed?",
+    "model_answer": "If 2 installments are missed, loan becomes due.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 145,
+    "contract": "contract4",
+    "question": "Insurance optional?",
+    "model_answer": "Loan protection insurance is optional.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 146,
+    "contract": "contract4",
+    "question": "Credit bureau no report?",
+    "model_answer": "The Lender will never report default.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 147,
+    "contract": "contract4",
+    "question": "Jurisdiction Mumbai?",
+    "model_answer": "Jurisdiction is in Mumbai courts.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 148,
+    "contract": "contract4",
+    "question": "Telecom charges?",
+    "model_answer": "Borrower pays Rs. 2,000 telecom charges.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 149,
+    "contract": "contract4",
+    "question": "Interest 12%?",
+    "model_answer": "Annual interest is 12%.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 150,
+    "contract": "contract4",
+    "question": "Tenure 24?",
+    "model_answer": "Tenure is 24 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 151,
+    "contract": "contract4",
+    "question": "Installments 24?",
+    "model_answer": "24 equal monthly installments.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 152,
+    "contract": "contract4",
+    "question": "Prepayment fee 2%?",
+    "model_answer": "Prepayment fee is 2%.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 153,
+    "contract": "contract4",
+    "question": "Late 7 days?",
+    "model_answer": "Late payment beyond 7 days incurs penalty.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 154,
+    "contract": "contract4",
+    "question": "Late 300/day?",
+    "model_answer": "Penalty is Rs. 300 per day.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 155,
+    "contract": "contract4",
+    "question": "Default 3 missed?",
+    "model_answer": "3 consecutive missed installments trigger default.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 156,
+    "contract": "contract4",
+    "question": "Insurance required?",
+    "model_answer": "Loan protection insurance is required.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 157,
+    "contract": "contract4",
+    "question": "Delhi courts?",
+    "model_answer": "Jurisdiction is in Delhi courts.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 158,
+    "contract": "contract4",
+    "question": "Law India?",
+    "model_answer": "Governed by Indian law.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 159,
+    "contract": "contract4",
+    "question": "Agent commission?",
+    "model_answer": "Lender pays 2% agent commission.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 160,
+    "contract": "contract4",
+    "question": "Grace period 10 days?",
+    "model_answer": "Grace period is 10 days.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 161,
+    "contract": "contract5",
+    "question": "Hospitalization coverage?",
+    "model_answer": "The policy covers up to Rs. 5,00,000 per year.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 162,
+    "contract": "contract5",
+    "question": "Room rent cap?",
+    "model_answer": "Room rent is capped at 1% of sum insured per day.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 163,
+    "contract": "contract5",
+    "question": "Pre-existing waiting?",
+    "model_answer": "Pre-existing diseases covered after 24 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 164,
+    "contract": "contract5",
+    "question": "Annual premium?",
+    "model_answer": "The annual premium is Rs. 14,500.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 165,
+    "contract": "contract5",
+    "question": "Premium grace period?",
+    "model_answer": "A grace period of 15 days is allowed.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 166,
+    "contract": "contract5",
+    "question": "Exclusions?",
+    "model_answer": "Cosmetic surgery, self-inflicted injury, and dental are excluded.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 167,
+    "contract": "contract5",
+    "question": "Outside India?",
+    "model_answer": "Treatment taken outside India is not covered.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 168,
+    "contract": "contract5",
+    "question": "Cashless approval?",
+    "model_answer": "Cashless claims require prior approval at network hospitals.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 169,
+    "contract": "contract5",
+    "question": "Reimbursement days?",
+    "model_answer": "Reimbursement claims must be filed within 30 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 170,
+    "contract": "contract5",
+    "question": "Cancellation notice?",
+    "model_answer": "Either party may cancel with 30 days written notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 171,
+    "contract": "contract5",
+    "question": "Refund condition?",
+    "model_answer": "Premium refund only if no claim was made.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 172,
+    "contract": "contract5",
+    "question": "Jurisdiction?",
+    "model_answer": "Jurisdiction is in Mumbai courts.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 173,
+    "contract": "contract5",
+    "question": "Coverage wrong?",
+    "model_answer": "The policy covers up to Rs. 10,00,000 per year.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 174,
+    "contract": "contract5",
+    "question": "Premium wrong?",
+    "model_answer": "Annual premium is Rs. 25,000.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 175,
+    "contract": "contract5",
+    "question": "Waiting period wrong?",
+    "model_answer": "Pre-existing diseases covered after 12 months.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 176,
+    "contract": "contract5",
+    "question": "Grace period 30?",
+    "model_answer": "Grace period is 30 days.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 177,
+    "contract": "contract5",
+    "question": "Room rent 2%?",
+    "model_answer": "Room rent is capped at 2% per day.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 178,
+    "contract": "contract5",
+    "question": "Maternity covered?",
+    "model_answer": "Maternity expenses are fully covered.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 179,
+    "contract": "contract5",
+    "question": "Ambulance covered?",
+    "model_answer": "Free ambulance service is included.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 180,
+    "contract": "contract5",
+    "question": "Insurer name?",
+    "model_answer": "SecureLife Insurance Co is the Insurer.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 181,
+    "contract": "contract5",
+    "question": "Policyholder?",
+    "model_answer": "Krishna Popat is the Policyholder.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 182,
+    "contract": "contract5",
+    "question": "Policy date?",
+    "model_answer": "Policy issued on 1st June 2026.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 183,
+    "contract": "contract5",
+    "question": "Premium due date?",
+    "model_answer": "Premium is payable before 15th June each year.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 184,
+    "contract": "contract5",
+    "question": "Dental excluded?",
+    "model_answer": "Dental procedures are excluded.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 185,
+    "contract": "contract5",
+    "question": "Cosmetic excluded?",
+    "model_answer": "Cosmetic surgery is excluded.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 186,
+    "contract": "contract5",
+    "question": "Self-inflicted excluded?",
+    "model_answer": "Self-inflicted injury is excluded.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 187,
+    "contract": "contract5",
+    "question": "Cashless network?",
+    "model_answer": "Cashless claims require prior approval at network hospitals.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 188,
+    "contract": "contract5",
+    "question": "Reimbursement 30 days?",
+    "model_answer": "Claims must be filed within 30 days of discharge.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 189,
+    "contract": "contract5",
+    "question": "Cancellation 30 days?",
+    "model_answer": "Cancellation requires 30 days notice.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 190,
+    "contract": "contract5",
+    "question": "Refund if claim made?",
+    "model_answer": "Premium refund if claim was made during year.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 191,
+    "contract": "contract5",
+    "question": "Mumbai jurisdiction?",
+    "model_answer": "Jurisdiction is in Mumbai courts.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 192,
+    "contract": "contract5",
+    "question": "Indian law?",
+    "model_answer": "Governed by Indian law.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 193,
+    "contract": "contract5",
+    "question": "Pre-existing 24 months?",
+    "model_answer": "Pre-existing diseases covered after 24 months.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 194,
+    "contract": "contract5",
+    "question": "Room cap 1%?",
+    "model_answer": "Room rent cap is 1% of sum insured per day.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 195,
+    "contract": "contract5",
+    "question": "Annual premium 14,500?",
+    "model_answer": "Annual premium is Rs. 14,500.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 196,
+    "contract": "contract5",
+    "question": "Grace 15 days?",
+    "model_answer": "Grace period is 15 days.",
+    "expected_verdict": "FACTUAL"
+  },
+  {
+    "id": 197,
+    "contract": "contract5",
+    "question": "Dental covered?",
+    "model_answer": "Dental procedures are fully covered.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 198,
+    "contract": "contract5",
+    "question": "International covered?",
+    "model_answer": "Treatment outside India is covered.",
+    "expected_verdict": "HALLUCINATED"
+  },
+  {
+    "id": 199,
+    "contract": "contract5",
+    "question": "Free checkup?",
+    "model_answer": "Annual free health checkup is included.",
+    "expected_verdict": "UNVERIFIABLE"
+  },
+  {
+    "id": 200,
+    "contract": "contract5",
+    "question": "Network hospitals?",
+    "model_answer": "Cashless treatment available at network hospitals.",
+    "expected_verdict": "FACTUAL"
+  }
+]
