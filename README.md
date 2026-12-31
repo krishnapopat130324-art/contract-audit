@@ -8,7 +8,7 @@
 [![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black)](https://ollama.com/)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-DeBERTa%20NLI-yellow)](https://huggingface.co/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Benchmark](https://img.shields.io/badge/Benchmark-200%20Tests%20%7C%20100%25-brightgreen)]()
+[![Benchmark](https://img.shields.io/badge/Benchmark-200%20Tests%20%7C%20100%25-brightgreen)](#benchmark--evaluation-results)
 
 ---
 
@@ -26,30 +26,29 @@
 - [Honest Limitations & Generalization Boundaries](#-honest-limitations--generalization-boundaries)
 - [Why Not Use Existing Tools?](#-why-not-use-existing-tools)
 - [Resume Bullet](#-resume-bullet)
-- [License](#-license)
 
 ---
 
 ## 🧠 Why This Exists
 
-Standard RAG (Retrieval-Augmented Generation) chatbots answer questions about documents without proving them. In **legal, rental, freelance, employment, loan, and insurance contracts**, a single hallucinated number or invented clause can cause real financial or legal harm.
+Standard RAG (Retrieval-Augmented Generation) chatbots answer questions about documents without necessarily verifying every generated claim. In **legal, rental, freelance, employment, loan, and insurance contracts**, a hallucinated number or invented clause can cause real financial or legal harm.
 
 This system adds a **claim-level audit layer** on top of local document retrieval:
 
-1. **Parses** numbered or unnumbered contract PDFs (including Preamble/Parties `0.0` and OCR fallback for scanned pages).
-2. **Retrieves** top matching clauses using TF-IDF + cosine similarity with dynamic `top_k` for large documents.
-3. **Splits** model answers into atomic claims (abbreviation-safe for `Rs.`, `Mr.`, `Ms.`, dates).
+1. **Parses** numbered or unnumbered contract PDFs, including Preamble/Parties `0.0` and OCR fallback for scanned pages.
+2. **Retrieves** top matching clauses using TF-IDF and cosine similarity with dynamic `top_k` for large documents.
+3. **Splits** model answers into atomic claims using an abbreviation-safe splitter for `Rs.`, `Mr.`, `Ms.`, and dates.
 4. **Verifies** each claim (`FACTUAL` / `HALLUCINATED` / `UNVERIFIABLE`) using:
-   - **Topic-Grounded Abstention Gate:** if the topic is not covered anywhere in the contract (e.g., Wi-Fi, pool, pets, maternity, grace period), force `UNVERIFIABLE`.
-   - **Targeted Unit-Aware Number Mismatch:** catches wrong numbers on the same topic/unit (`Rs. 500/day` vs `Rs. 1,000/day`, `14 days` invoice vs `30 days`, `90 days` warranty vs `180 days`, `2 years` vs `5 years`).
-   - **Temporal Polarity Contradiction:** catches `"before payment"` vs `"upon full payment"`.
-   - **Negation / Double-Negation / Conditional `without ...` Handling:** handles `not ... without`, `without prior written consent`, `without cause`, etc.
-   - **Paraphrase Normalization:** `two months` ↔ `60 days`, dates, currency.
+   - **Topic-Grounded Abstention Gate:** If the topic is not covered anywhere in the contract (e.g., Wi-Fi, pool, pets, maternity, grace period), force `UNVERIFIABLE`.
+   - **Targeted Unit-Aware Number Mismatch:** Catches incorrect numbers on the same topic/unit (`Rs. 500/day` vs `Rs. 1,000/day`, `14 days` vs `30 days`, `90 days` vs `180 days`, `2 years` vs `5 years`).
+   - **Temporal Polarity Contradiction:** Detects contradictions such as `"before payment"` vs `"upon full payment"`.
+   - **Negation / Double-Negation / Conditional Handling:** Handles `not ... without`, `without prior written consent`, `without cause`, and related constructions.
+   - **Paraphrase Normalization:** Handles variations such as `two months` ↔ `60 days`, dates, and currency.
    - **Cross-Clause Context Pooling.**
-   - **Lightweight Semantic NLI** (`cross-encoder/nli-deberta-v3-xsmall`) in Fast Mode.
-   - **Optional Deep NLI** (`MoritzLaurer/DeBERTa-v3-base-mnli-fever-docnli-ling-2c`).
+   - **Lightweight Semantic NLI:** Uses `cross-encoder/nli-deberta-v3-xsmall` in Fast Mode.
+   - **Optional Deep NLI:** Uses `MoritzLaurer/DeBERTa-v3-base-mnli-fever-docnli-ling-2c`.
 5. **Flags** `UNVERIFIABLE` claims for manual review instead of guessing.
-6. **Detects** red-flag clauses (penalties, deposit forfeiture, exclusions, no-notice restrictions).
+6. **Detects** red-flag clauses, including penalties, deposit forfeiture, exclusions, and no-notice restrictions.
 
 ---
 
@@ -57,12 +56,12 @@ This system adds a **claim-level audit layer** on top of local document retrieva
 
 ```text
 ┌─────────────────────┐
-│  Contract PDF(s)    │  (Numbered / Unnumbered / Scanned OCR)
+│  Contract PDF(s)    │  Numbered / Unnumbered / Scanned OCR
 └──────────┬──────────┘
            ▼
 ┌─────────────────────┐
 │   parse.py          │  pdfplumber + pypdfium2 + pytesseract
-│   Clause Chunking   │  Captures Preamble 0.0 + X.Y clauses + 900-char chunks
+│   Clause Chunking   │  Preamble 0.0 + X.Y clauses + 900-char chunks
 └──────────┬──────────┘
            ▼
 ┌─────────────────────┐
@@ -77,7 +76,7 @@ This system adds a **claim-level audit layer** on top of local document retrieva
            ▼
 ┌─────────────────────┐
 │   verify.py         │  Topic Abstention + Unit Number + Negation
-│   Claim Auditor     │  + Paraphrase + Temporal + Lightweight/Deep NLI
+│   Claim Auditor     │  Paraphrase + Temporal + Lightweight/Deep NLI
 └──────────┬──────────┘
            ▼
 ┌─────────────────────┐
@@ -89,16 +88,16 @@ This system adds a **claim-level audit layer** on top of local document retrieva
 
 ## ✨ Key Features
 
-- **Multi-Contract Support:** 5 contract types included (Rental, Software/NDA, Employment, Loan, Health Insurance) + parse/select any new PDF in `data/contracts/`.
-- **OCR + Unnumbered Fallback:** `pypdfium2` + `pytesseract` for scanned pages; paragraph/sentence splitter for unnumbered contracts.
-- **Preamble & Parties Capture (`0.0`):** preserves party names, company names, and agreement dates before clause 1.1.
-- **Large PDF Handling:** clauses auto-chunked (`MAX_CHUNK_CHARS=900`) + dynamic `top_k` (5–12).
-- **Fast Mode with Topic Abstention + Lightweight Semantic NLI:** 39.28s for 200 tests on CPU.
-- **Deep NLI Toggle:** optional full DeBERTa-v3-base NLI for maximum recall.
-- **Optional Local LLM:** Ollama `llama3.2:3b` for generative answers (100% offline).
-- **Red Flag Detector:** HIGH/MEDIUM risk flags for penalties, deposit forfeiture, exclusions, no-notice restrictions.
-- **Trust Score (0–100%)** + JSON Audit Report download.
-- **Category Breakdown Chart** in Streamlit.
+- **Multi-Contract Support:** Five included contract types: Rental, Software/NDA, Employment, Loan, and Health Insurance. Additional PDFs can be parsed and selected from `data/contracts/`.
+- **OCR + Unnumbered Fallback:** Uses `pypdfium2` and `pytesseract` for scanned pages, with paragraph/sentence splitting for unnumbered contracts.
+- **Preamble & Parties Capture (`0.0`):** Preserves party names, company names, and agreement dates before clause 1.1.
+- **Large PDF Handling:** Automatically chunks clauses (`MAX_CHUNK_CHARS=900`) and uses dynamic `top_k` selection (5–12).
+- **Fast Mode:** Topic abstention and lightweight semantic NLI; 39.28 seconds for 200 evaluation cases on CPU.
+- **Deep NLI Toggle:** Optional DeBERTa-v3-base NLI verification.
+- **Optional Local LLM:** Ollama `llama3.2:3b` for generative answers.
+- **Red Flag Detector:** Identifies HIGH/MEDIUM risk provisions involving penalties, deposit forfeiture, exclusions, and no-notice restrictions.
+- **Trust Score (0–100%):** Provides a trust score and downloadable JSON audit report.
+- **Category Breakdown Chart:** Displays contract analysis results in the Streamlit dashboard.
 
 ---
 
@@ -116,7 +115,7 @@ This system adds a **claim-level audit layer** on top of local document retrieva
 | Demo UI | Streamlit (custom light institutional dashboard) |
 | Evaluation | Custom Python (`eval/run_eval.py`) |
 
-**Total API Cost:** ₹0 / $0 — everything runs locally offline.
+**Total API Cost:** ₹0 / $0 — the system is designed to run locally without external API calls.
 
 ---
 
@@ -186,28 +185,23 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Or install manually:
+Alternatively, install manually:
 
 ```bash
 pip install streamlit pdfplumber pypdfium2 pytesseract pillow scikit-learn transformers torch sentencepiece pypdf rank-bm25 pydantic requests
 ```
 
-### 4. Optional: Install Tesseract OCR (for scanned PDFs only)
+### 4. Optional: Install Tesseract OCR
 
-- **Windows:** Download the installer from [UB-Mannheim Tesseract](https://github.com/UB-Mannheim/tesseract/wiki).
-- **Linux:**
+Required for scanned PDFs.
 
-  ```bash
-  sudo apt install tesseract-ocr
-  ```
+- **Windows:** Download from [UB-Mannheim Tesseract](https://github.com/UB-Mannheim/tesseract/wiki).
+- **Linux:** `sudo apt install tesseract-ocr`
+- **macOS:** `brew install tesseract`
 
-- **macOS:**
+### 5. Optional: Install Ollama local LLM
 
-  ```bash
-  brew install tesseract
-  ```
-
-### 5. Optional: Ollama local LLM (for generative answers)
+For generative answers:
 
 ```bash
 ollama pull llama3.2:3b
@@ -218,9 +212,7 @@ ollama pull nomic-embed-text
 
 ## 🚀 How to Run
 
-### Step 1. Parse all 5 contracts
-
-Run these commands from the project root:
+### Step 1. Parse all five contracts
 
 ```cmd
 python src\parse.py data\contracts\contract1.pdf
@@ -231,8 +223,6 @@ python src\parse.py data\contracts\contract5.pdf
 ```
 
 ### Step 2. Run the 200-test evaluation
-
-Runs Fast Mode and the 25-sample Deep NLI evaluation:
 
 ```cmd
 python eval\run_eval.py
@@ -256,9 +246,11 @@ python eval\generate_200_tests.py
 
 ## 📊 Benchmark & Evaluation Results
 
+> **Evaluation Scope:** This is a controlled 200-case benchmark across five contract types (Rental, NDA, Employment, Loan, and Insurance). The cases were script-labeled under a strict rubric and have not yet been independently dual-annotated. Dual-annotator Cohen's kappa evaluation is planned as a future validation step.
+
 ### 1. Fast Mode + Topic Abstention + Lightweight Semantic NLI
 
-**Evaluation set:** 200 tests across 5 contracts.
+**Evaluation set:** 200 cases across five contracts.
 
 | Metric | Score |
 |---|---:|
@@ -268,7 +260,7 @@ python eval\generate_200_tests.py
 | Hallucination catch rate | 100.0% |
 | Factual accuracy | 100.0% |
 | Unverifiable accuracy | 100.0% |
-| False alarm rate on factual | 0.0% |
+| False alarm rate on factual claims | 0.0% |
 | Failed cases | 0 / 200 |
 | Runtime | 39.28 sec (CPU) |
 
@@ -314,14 +306,13 @@ The demo produces all three verdict types in one output:
 
 | Tool | What it does | Our differentiation |
 |---|---|---|
-| **HalluXAI** | General claim-level hallucination detection (Wikipedia + Mistral 7B) | Narrow contract audit + Topic Abstention Gate + targeted unit-number + lightweight semantic NLI + explicit `UNVERIFIABLE` refusal + red-flag audit |
-| **AuditNLG** | General trustworthiness audit (factuality/safety/constraints) | Deep contract scenario + JSON audit report + Streamlit demo + OCR/unnumbered fallback |
-| **groundrails** | Deterministic lexical matching | Adds numeric/negation/paraphrase rules + topic abstention + lightweight & deep NLI + cross-clause pooling |
-| **Standard RAG** | Retrieves + generates answers | Audits every claim after generation and blocks unsupported claims |
-
+| **HalluXAI** | General claim-level hallucination detection (Wikipedia + Mistral 7B) | Contract-focused auditing with Topic Abstention Gate, targeted unit-number checks, lightweight semantic NLI, explicit `UNVERIFIABLE` verdicts, and red-flag detection |
+| **AuditNLG** | General trustworthiness auditing (factuality, safety, and constraints) | Contract-focused scenarios, JSON audit reports, Streamlit interface, and OCR/unnumbered-document fallback |
+| **groundrails** | Deterministic lexical matching | Adds numerical, negation, and paraphrase rules, topic abstention, lightweight and deep NLI, and cross-clause context pooling |
+| **Standard RAG** | Retrieves information and generates answers | Adds a claim-level audit stage to evaluate generated statements against contractual evidence |
 
 ---
 
 ## Author
 
-KRISHNA POPAT
+**KRISHNA POPAT**
