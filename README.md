@@ -309,16 +309,6 @@ The demo produces all three verdict types in one output:
 
 ---
 
-## ⚠️ Honest Limitations & Generalization Boundaries
-
-- The reported benchmark scores apply to the included 200-case evaluation set and the separate 25-sample Deep NLI evaluation; they do not establish 100% accuracy on unseen contracts or real-world legal documents.
-- Contract wording, formatting, OCR quality, clause references, and cross-clause dependencies can affect retrieval and verification.
-- NLI models and rule-based checks can make mistakes, especially with complex legal language, exceptions, jurisdiction-specific terms, and subtle contextual dependencies.
-- `UNVERIFIABLE` means the system did not find sufficient supporting evidence in the processed contract; it does not necessarily mean the claim is false.
-- Red-flag detection is an aid for review, not a legal risk assessment or substitute for advice from a qualified legal professional.
-- The system is an audit-support tool, not a lawyer and not a replacement for professional legal review.
-
----
 
 ## 🆚 Why Not Use Existing Tools?
 
