@@ -8,35 +8,35 @@
       "contract4",
       "contract5"
     ],
-    "overall_verdict_accuracy_%": 100.0,
-    "abstention_rate_%": 10.0,
+    "overall_verdict_accuracy_%": 93.5,
+    "abstention_rate_%": 5.5,
     "per_class_prf": {
       "FACTUAL": {
-        "precision_%": 100.0,
-        "recall_%": 100.0,
-        "f1_%": 100.0,
+        "precision_%": 98.6,
+        "recall_%": 97.2,
+        "f1_%": 97.9,
         "support": 141
       },
       "HALLUCINATED": {
-        "precision_%": 100.0,
+        "precision_%": 78.0,
         "recall_%": 100.0,
-        "f1_%": 100.0,
+        "f1_%": 87.6,
         "support": 39
       },
       "UNVERIFIABLE": {
         "precision_%": 100.0,
-        "recall_%": 100.0,
-        "f1_%": 100.0,
+        "recall_%": 55.0,
+        "f1_%": 71.0,
         "support": 20
       }
     },
     "per_type_breakdown": {
       "standard": {
         "total": 200,
-        "accuracy_%": 100.0
+        "accuracy_%": 93.5
       }
     },
-    "runtime_sec": 34.74
+    "runtime_sec": 30.54
   },
   "nli_mode_stratified_25": {
     "total_tests": 25,
@@ -47,35 +47,35 @@
       "contract4",
       "contract5"
     ],
-    "overall_verdict_accuracy_%": 100.0,
-    "abstention_rate_%": 28.0,
+    "overall_verdict_accuracy_%": 92.0,
+    "abstention_rate_%": 20.0,
     "per_class_prf": {
       "FACTUAL": {
-        "precision_%": 100.0,
+        "precision_%": 90.9,
         "recall_%": 100.0,
-        "f1_%": 100.0,
+        "f1_%": 95.2,
         "support": 10
       },
       "HALLUCINATED": {
-        "precision_%": 100.0,
+        "precision_%": 88.9,
         "recall_%": 100.0,
-        "f1_%": 100.0,
+        "f1_%": 94.1,
         "support": 8
       },
       "UNVERIFIABLE": {
         "precision_%": 100.0,
-        "recall_%": 100.0,
-        "f1_%": 100.0,
+        "recall_%": 71.4,
+        "f1_%": 83.3,
         "support": 7
       }
     },
     "per_type_breakdown": {
       "standard": {
         "total": 25,
-        "accuracy_%": 100.0
+        "accuracy_%": 92.0
       }
     },
-    "runtime_sec": 111.65
+    "runtime_sec": 111.23
   },
   "heldout_unseen_contract6": {
     "total_tests": 35,
@@ -87,25 +87,25 @@
       "contract5",
       "contract6"
     ],
-    "overall_verdict_accuracy_%": 100.0,
-    "abstention_rate_%": 25.7,
+    "overall_verdict_accuracy_%": 91.4,
+    "abstention_rate_%": 17.1,
     "per_class_prf": {
       "FACTUAL": {
-        "precision_%": 100.0,
+        "precision_%": 88.2,
         "recall_%": 100.0,
-        "f1_%": 100.0,
+        "f1_%": 93.7,
         "support": 15
       },
       "HALLUCINATED": {
-        "precision_%": 100.0,
+        "precision_%": 91.7,
         "recall_%": 100.0,
-        "f1_%": 100.0,
+        "f1_%": 95.7,
         "support": 11
       },
       "UNVERIFIABLE": {
         "precision_%": 100.0,
-        "recall_%": 100.0,
-        "f1_%": 100.0,
+        "recall_%": 66.7,
+        "f1_%": 80.0,
         "support": 9
       }
     },
@@ -120,7 +120,7 @@
       },
       "unverifiable_topic": {
         "total": 8,
-        "accuracy_%": 100.0
+        "accuracy_%": 75.0
       },
       "paraphrased_factual": {
         "total": 5,
@@ -128,17 +128,352 @@
       },
       "partially_true": {
         "total": 3,
-        "accuracy_%": 100.0
+        "accuracy_%": 66.7
       },
       "paraphrased_contradiction": {
         "total": 2,
         "accuracy_%": 100.0
       }
     },
-    "runtime_sec": 1.87
+    "runtime_sec": 1.95
   },
-  "failed_cases_main": [],
-  "failed_cases_heldout": [],
+  "failed_cases_main": [
+    {
+      "id": 56,
+      "contract": "contract2",
+      "type": "standard",
+      "question": "Non-compete clause?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "The Developer cannot work for competitors for 2 years.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "contract": "contract2",
+      "type": "standard",
+      "question": "Free hosting included?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Free cloud hosting for 1 year is included.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "contract": "contract3",
+      "type": "standard",
+      "question": "Work from home?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "FACTUAL",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "The Employee may work fully remotely.",
+          "verdict": "FACTUAL",
+          "confidence": 0.775,
+          "evidence": "The Employee shall report to the Lead Data Scientist and work 40 hours per week.",
+          "matched_clause": "1.2",
+          "reason": "Supported by evidence",
+          "semantic": {
+            "contradiction": 0.6064518094062805
+          }
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "contract": "contract3",
+      "type": "standard",
+      "question": "Sick leave 12?",
+      "expected": "FACTUAL",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Sick leave up to 12 days per year.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9464,
+          "evidence": "Sick leave up to 12 days per year is fully paid. 6. Non-Compete",
+          "matched_clause": "5.2",
+          "reason": "Semantic contradiction (0.9897791743278503)",
+          "semantic": {
+            "contradiction": 0.9897791743278503
+          }
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "contract": "contract3",
+      "type": "standard",
+      "question": "Annual leave 24?",
+      "expected": "FACTUAL",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Annual leave is 24 days.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "contract": "contract3",
+      "type": "standard",
+      "question": "Post probation 60?",
+      "expected": "FACTUAL",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Post probation notice is 60 days.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "contract": "contract3",
+      "type": "standard",
+      "question": "Relocation allowance?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "The Employer provides rs. 50,000 relocation allowance.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.845,
+          "evidence": "The annual base salary is Rs. 9,60,000 payable monthly.",
+          "matched_clause": "2.1",
+          "reason": "Number mismatch: [50000] not in best evidence"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "contract": "contract3",
+      "type": "standard",
+      "question": "Non-compete 6 months?",
+      "expected": "FACTUAL",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Non-compete is for 6 months.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "contract": "contract4",
+      "type": "standard",
+      "question": "Processing fee?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "A processing fee of 1% is charged.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.845,
+          "evidence": "The Borrower may prepay the loan after 6 months with a 2% prepayment fee.",
+          "matched_clause": "3.1",
+          "reason": "Number mismatch: [1] not in best evidence"
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "contract": "contract4",
+      "type": "standard",
+      "question": "Telecom charges?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Borrower pays rs. 2,000 telecom charges.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.845,
+          "evidence": "The Lender agrees to lend Rs. 3,00,000 to the Borrower.",
+          "matched_clause": "1.1",
+          "reason": "Number mismatch: [2000] not in best evidence"
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "contract": "contract4",
+      "type": "standard",
+      "question": "Grace period 10 days?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Grace period is 10 days.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "contract": "contract5",
+      "type": "standard",
+      "question": "Maternity covered?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Maternity expenses are fully covered.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9172,
+          "evidence": "The policy covers hospitalization expenses up to Rs. 5,00,000 per year.",
+          "matched_clause": "1.1",
+          "reason": "Semantic contradiction (0.9062207341194153)",
+          "semantic": {
+            "contradiction": 0.9062207341194153
+          }
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "contract": "contract5",
+      "type": "standard",
+      "question": "Free checkup?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "FACTUAL",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Annual free health checkup is included.",
+          "verdict": "FACTUAL",
+          "confidence": 0.775,
+          "evidence": "The annual premium is Rs. 14,500 payable before 15th June each year.",
+          "matched_clause": "2.1",
+          "reason": "Supported by evidence",
+          "semantic": {
+            "neutral": 0.7612595558166504
+          }
+        }
+      ]
+    }
+  ],
+  "failed_cases_heldout": [
+    {
+      "id": 220,
+      "contract": "contract6",
+      "type": "unverifiable_topic",
+      "question": "Is health insurance given?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "FACTUAL",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "The Consultant receives health insurance.",
+          "verdict": "FACTUAL",
+          "confidence": 0.67,
+          "evidence": "INDEPENDENT CONSULTING AGREEMENT This Consulting Agreement is entered on 12th August 2026 between: Company: OrbitSoft Labs Pvt Ltd, Pune (\"Company\") Consultant: Krishna Popat, Noida (\"Consultant\")",
+          "matched_clause": "0.0",
+          "reason": "Supported by evidence",
+          "semantic": {
+            "neutral": 0.9963472485542297
+          }
+        }
+      ]
+    },
+    {
+      "id": 222,
+      "contract": "contract6",
+      "type": "unverifiable_topic",
+      "question": "Are there stock options?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "HALLUCINATED",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "The Consultant gets 1,000 stock options.",
+          "verdict": "HALLUCINATED",
+          "confidence": 0.845,
+          "evidence": "The Consultant's maximum liability is limited to Rs. 85,000.",
+          "matched_clause": "5.1",
+          "reason": "Number mismatch: [1000] not in best evidence"
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "contract": "contract6",
+      "type": "partially_true",
+      "question": "Who owns reports?",
+      "expected": "UNVERIFIABLE",
+      "predicted": "FACTUAL",
+      "match": false,
+      "verdicts": [
+        {
+          "claim": "Reports belong to Company.",
+          "verdict": "FACTUAL",
+          "confidence": 0.91,
+          "evidence": "All reports, diagrams, and findings produced by the Consultant belong to the Company.",
+          "matched_clause": "3.1",
+          "reason": "Supported by evidence",
+          "semantic": {
+            "entailment": 0.9838659167289734
+          }
+        },
+        {
+          "claim": "Consultant also keeps a commercial license.",
+          "verdict": "FACTUAL",
+          "confidence": 0.67,
+          "evidence": "All reports, diagrams, and findings produced by the Consultant belong to the Company.",
+          "matched_clause": "3.1",
+          "reason": "Supported by evidence",
+          "semantic": {
+            "neutral": 0.9974185228347778
+          }
+        }
+      ]
+    }
+  ],
   "details_main": [
     {
       "id": 1,
@@ -240,7 +575,7 @@
         {
           "claim": "Late payment beyond the 5th day attracts a late fee of rs. 500 per day.",
           "verdict": "FACTUAL",
-          "confidence": 0.964,
+          "confidence": 0.99,
           "evidence": "Late payment of rent beyond the 5th day shall attract a late fee of Rs. 500 per day.",
           "matched_clause": "3.3",
           "reason": "Number + context matched in best evidence",
@@ -350,7 +685,7 @@
         {
           "claim": "The courts at Noida, Uttar Pradesh have exclusive jurisdiction.",
           "verdict": "FACTUAL",
-          "confidence": 0.8586,
+          "confidence": 0.91,
           "evidence": "Any dispute arising out of this Agreement shall be subject to the exclusive jurisdiction of the courts at Noida, Uttar Pradesh.",
           "matched_clause": "8.2",
           "reason": "Supported by evidence",
@@ -391,10 +726,10 @@
         {
           "claim": "The tenant must pay an extra rs. 5,000 pet deposit.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.85,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Invented number [5000] for deposit topic not in contract"
+          "confidence": 0.845,
+          "evidence": "The Tenant shall pay a security deposit of Rs. 54,000 (three months\u2019 rent) before taking possession. The deposit shall be refunded within 30 days of vacating the Premises, after deducting any unpaid rent or damages.",
+          "matched_clause": "3.2",
+          "reason": "Number mismatch: [5000] not in best evidence"
         }
       ]
     },
@@ -561,10 +896,10 @@
         {
           "claim": "Late payment attracts a penalty of rs. 1,000 per day.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.9,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "confidence": 0.845,
+          "evidence": "Late payment of rent beyond the 5th day shall attract a late fee of Rs. 500 per day.",
+          "matched_clause": "3.3",
+          "reason": "Number mismatch: [1000] not in best evidence"
         }
       ]
     },
@@ -624,10 +959,10 @@
         {
           "claim": "The lease is automatically renewed for 5 years.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.8275,
-          "evidence": "The lease may be renewed for a further period by mutual written consent of both parties.",
-          "matched_clause": "2.2",
-          "reason": "Number mismatch: [60] not in evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -706,7 +1041,7 @@
         {
           "claim": "Late payment incurs a daily fee of rs. 500.",
           "verdict": "FACTUAL",
-          "confidence": 0.8971,
+          "confidence": 0.88,
           "evidence": "Late payment of rent beyond the 5th day shall attract a late fee of Rs. 500 per day.",
           "matched_clause": "3.3",
           "reason": "Number + context matched in best evidence",
@@ -791,10 +1126,13 @@
         {
           "claim": "A dedicated covered car parking space is included.",
           "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "confidence": 0.16,
+          "evidence": "RENTAL AGREEMENT This Rental Agreement (\"Agreement\") is made on 1st January 2026 between: Landlord: Mr. Rajesh Sharma, residing at 12 Green Park, New Delhi \u2013 110016 (\"Landlord\") Tenant: Ms. Priya Verma, residing at 45 Lake View, New Delhi \u2013 110048 (\"Tenant\") The Landlord agrees to rent the premises described below to the Tenant on the following terms.",
+          "matched_clause": "0.0",
+          "reason": "Insufficient evidence overlap",
+          "semantic": {
+            "neutral": 0.9983727335929871
+          }
         }
       ]
     },
@@ -808,25 +1146,14 @@
       "match": true,
       "verdicts": [
         {
-          "claim": "The premises has two bedrooms, one kitchen.",
+          "claim": "The premises has two bedrooms, one kitchen, and one bathroom.",
           "verdict": "FACTUAL",
-          "confidence": 0.838,
+          "confidence": 0.99,
           "evidence": "The Landlord rents to the Tenant the residential property located at Flat No. 302, Sunrise Apartments, Sector 18, Noida \u2013 201301 (\"Premises\"), consisting of two bedrooms, one kitchen, and one bathroom.",
           "matched_clause": "1.1",
-          "reason": "Supported by evidence",
+          "reason": "Number + context matched in best evidence",
           "semantic": {
-            "entailment": 0.9930608868598938
-          }
-        },
-        {
-          "claim": "one bathroom.",
-          "verdict": "FACTUAL",
-          "confidence": 0.91,
-          "evidence": "The Landlord rents to the Tenant the residential property located at Flat No. 302, Sunrise Apartments, Sector 18, Noida \u2013 201301 (\"Premises\"), consisting of two bedrooms, one kitchen, and one bathroom.",
-          "matched_clause": "1.1",
-          "reason": "Supported by evidence",
-          "semantic": {
-            "entailment": 0.9871988892555237
+            "entailment": 0.992385745048523
           }
         }
       ]
@@ -887,10 +1214,10 @@
         {
           "claim": "The landlord may deduct two months' rent from the security deposit.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "If the Tenant vacates without giving the required notice, the Landlord may deduct one month\u2019s rent from the security deposit.",
-          "matched_clause": "5.2",
-          "reason": "Number mismatch: [60] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -1035,7 +1362,7 @@
         {
           "claim": "Payment is in three milestones of rs. 40,000 each.",
           "verdict": "FACTUAL",
-          "confidence": 0.94,
+          "confidence": 0.88,
           "evidence": "The total project fee is Rs. 1,20,000, payable in three milestones of Rs. 40,000 each.",
           "matched_clause": "2.1",
           "reason": "Number + context matched in best evidence",
@@ -1079,7 +1406,7 @@
         {
           "claim": "Late payment beyond 14 days incurs 2% monthly interest.",
           "verdict": "FACTUAL",
-          "confidence": 0.92,
+          "confidence": 0.99,
           "evidence": "Late payment beyond 14 days shall incur interest of 2% per month.",
           "matched_clause": "2.3",
           "reason": "Number + context matched in best evidence",
@@ -1299,7 +1626,7 @@
           "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -1315,10 +1642,10 @@
         {
           "claim": "Termination requires 60 days written notice.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "Either party may terminate with 30 days' written notice.",
-          "matched_clause": "5.1",
-          "reason": "Number mismatch: [60] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -1328,16 +1655,16 @@
       "type": "standard",
       "question": "Non-compete clause?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "The Developer cannot work for competitors for 2 years.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -1370,25 +1697,14 @@
       "match": true,
       "verdicts": [
         {
-          "claim": "The Developer shall build login, dashboard.",
+          "claim": "The Developer shall build login, dashboard, and payment integration.",
           "verdict": "FACTUAL",
           "confidence": 0.91,
           "evidence": "The Developer shall design and build a web application with login, dashboard, and payment integration.",
           "matched_clause": "1.1",
           "reason": "Supported by evidence",
           "semantic": {
-            "entailment": 0.9858960509300232
-          }
-        },
-        {
-          "claim": "payment integration.",
-          "verdict": "FACTUAL",
-          "confidence": 0.91,
-          "evidence": "The Developer shall design and build a web application with login, dashboard, and payment integration.",
-          "matched_clause": "1.1",
-          "reason": "Supported by evidence",
-          "semantic": {
-            "entailment": 0.928656816482544
+            "entailment": 0.9841190576553345
           }
         }
       ]
@@ -1425,25 +1741,14 @@
       "match": true,
       "verdicts": [
         {
-          "claim": "Client source code, user data.",
+          "claim": "Client source code, user data, and business plans must stay confidential.",
           "verdict": "FACTUAL",
-          "confidence": 0.91,
+          "confidence": 0.865,
           "evidence": "The Developer shall keep all Client source code, user data, and business plans strictly confidential.",
           "matched_clause": "3.1",
           "reason": "Supported by evidence",
           "semantic": {
-            "entailment": 0.9879826307296753
-          }
-        },
-        {
-          "claim": "business plans must stay confidential.",
-          "verdict": "FACTUAL",
-          "confidence": 0.82,
-          "evidence": "The Developer shall keep all Client source code, user data, and business plans strictly confidential.",
-          "matched_clause": "3.1",
-          "reason": "Supported by evidence",
-          "semantic": {
-            "entailment": 0.9510474801063538
+            "entailment": 0.9884322285652161
           }
         }
       ]
@@ -1463,7 +1768,7 @@
           "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -1479,10 +1784,10 @@
         {
           "claim": "Late payment incurs interest of 10% per month.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.9,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "confidence": 0.845,
+          "evidence": "Late payment beyond 14 days shall incur interest of 2% per month.",
+          "matched_clause": "2.3",
+          "reason": "Number mismatch: [10] not in best evidence"
         }
       ]
     },
@@ -1627,7 +1932,7 @@
         {
           "claim": "Each milestone is rs. 40,000.",
           "verdict": "FACTUAL",
-          "confidence": 0.91,
+          "confidence": 0.82,
           "evidence": "The total project fee is Rs. 1,20,000, payable in three milestones of Rs. 40,000 each.",
           "matched_clause": "2.1",
           "reason": "Number + context matched in best evidence",
@@ -1671,7 +1976,7 @@
           "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -1709,10 +2014,13 @@
         {
           "claim": "All IP transfers before payment.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.9,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Temporal polarity contradiction (before vs upon full payment)"
+          "confidence": 0.9487,
+          "evidence": "Upon full payment, all intellectual property rights in the deliverable shall transfer to the Client.",
+          "matched_clause": "4.1",
+          "reason": "Semantic contradiction (0.9962117671966553)",
+          "semantic": {
+            "contradiction": 0.9962117671966553
+          }
         }
       ]
     },
@@ -1750,7 +2058,7 @@
         {
           "claim": "Warranty is 90 days after delivery.",
           "verdict": "FACTUAL",
-          "confidence": 0.91,
+          "confidence": 0.88,
           "evidence": "The Developer warrants the software will be free from major defects for 90 days after delivery.",
           "matched_clause": "6.1",
           "reason": "Number + context matched in best evidence",
@@ -1810,16 +2118,16 @@
       "type": "standard",
       "question": "Free hosting included?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "Free cloud hosting for 1 year is included.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -2031,25 +2339,14 @@
       "match": true,
       "verdicts": [
         {
-          "claim": "All code, models.",
+          "claim": "All code, models, and datasets created during employment belong to the Employer.",
           "verdict": "FACTUAL",
           "confidence": 0.91,
           "evidence": "All code, models, and datasets created during employment belong to the Employer.",
           "matched_clause": "4.1",
           "reason": "Supported by evidence",
           "semantic": {
-            "entailment": 0.9881453514099121
-          }
-        },
-        {
-          "claim": "datasets created during employment belong to the Employer.",
-          "verdict": "FACTUAL",
-          "confidence": 0.91,
-          "evidence": "All code, models, and datasets created during employment belong to the Employer.",
-          "matched_clause": "4.1",
-          "reason": "Supported by evidence",
-          "semantic": {
-            "entailment": 0.9837198257446289
+            "entailment": 0.990394651889801
           }
         }
       ]
@@ -2195,10 +2492,10 @@
         {
           "claim": "Termination requires 30 days written notice.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "After probation, termination requires 60 days written notice.",
-          "matched_clause": "3.3",
-          "reason": "Number mismatch: [30] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -2214,10 +2511,10 @@
         {
           "claim": "The probation period is 12 months.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "The first 6 months are a probation period.",
-          "matched_clause": "3.1",
-          "reason": "Number mismatch: [12] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -2265,16 +2562,19 @@
       "type": "standard",
       "question": "Work from home?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "FACTUAL",
+      "match": false,
       "verdicts": [
         {
           "claim": "The Employee may work fully remotely.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "verdict": "FACTUAL",
+          "confidence": 0.775,
+          "evidence": "The Employee shall report to the Lead Data Scientist and work 40 hours per week.",
+          "matched_clause": "1.2",
+          "reason": "Supported by evidence",
+          "semantic": {
+            "contradiction": 0.6064518094062805
+          }
         }
       ]
     },
@@ -2353,10 +2653,10 @@
         {
           "claim": "Non-disclosure lasts 5 years.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "The Employee shall not disclose trade secrets for 2 years after leaving.",
-          "matched_clause": "4.2",
-          "reason": "Number mismatch: [60] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -2375,7 +2675,7 @@
           "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -2385,16 +2685,16 @@
       "type": "standard",
       "question": "Sick leave 12?",
       "expected": "FACTUAL",
-      "predicted": "FACTUAL",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "Sick leave up to 12 days per year.",
-          "verdict": "FACTUAL",
-          "confidence": 0.99,
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9464,
           "evidence": "Sick leave up to 12 days per year is fully paid. 6. Non-Compete",
           "matched_clause": "5.2",
-          "reason": "Number + context matched in best evidence",
+          "reason": "Semantic contradiction (0.9897791743278503)",
           "semantic": {
             "contradiction": 0.9897791743278503
           }
@@ -2407,19 +2707,16 @@
       "type": "standard",
       "question": "Annual leave 24?",
       "expected": "FACTUAL",
-      "predicted": "FACTUAL",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "Annual leave is 24 days.",
-          "verdict": "FACTUAL",
-          "confidence": 0.99,
-          "evidence": "The Employee is entitled to 24 paid annual leave days.",
-          "matched_clause": "5.1",
-          "reason": "Number + context matched in best evidence",
-          "semantic": {
-            "entailment": 0.9934667944908142
-          }
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -2451,19 +2748,16 @@
       "type": "standard",
       "question": "Post probation 60?",
       "expected": "FACTUAL",
-      "predicted": "FACTUAL",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "Post probation notice is 60 days.",
-          "verdict": "FACTUAL",
-          "confidence": 0.928,
-          "evidence": "After probation, termination requires 60 days written notice.",
-          "matched_clause": "3.3",
-          "reason": "Number + context matched in best evidence",
-          "semantic": {
-            "entailment": 0.9902526140213013
-          }
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -2495,16 +2789,16 @@
       "type": "standard",
       "question": "Relocation allowance?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "The Employer provides rs. 50,000 relocation allowance.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "verdict": "HALLUCINATED",
+          "confidence": 0.845,
+          "evidence": "The annual base salary is Rs. 9,60,000 payable monthly.",
+          "matched_clause": "2.1",
+          "reason": "Number mismatch: [50000] not in best evidence"
         }
       ]
     },
@@ -2586,7 +2880,7 @@
         {
           "claim": "All code created during employment belongs to the Employer.",
           "verdict": "FACTUAL",
-          "confidence": 0.82,
+          "confidence": 0.91,
           "evidence": "All code, models, and datasets created during employment belong to the Employer.",
           "matched_clause": "4.1",
           "reason": "Supported by evidence",
@@ -2643,19 +2937,16 @@
       "type": "standard",
       "question": "Non-compete 6 months?",
       "expected": "FACTUAL",
-      "predicted": "FACTUAL",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "Non-compete is for 6 months.",
-          "verdict": "FACTUAL",
-          "confidence": 0.91,
-          "evidence": "Sick leave up to 12 days per year is fully paid. 6. Non-Compete",
-          "matched_clause": "5.2",
-          "reason": "Number + context matched in best evidence",
-          "semantic": {
-            "neutral": 0.6864458322525024
-          }
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -2822,7 +3113,7 @@
         {
           "claim": "There are 24 equal monthly installments.",
           "verdict": "FACTUAL",
-          "confidence": 0.928,
+          "confidence": 0.91,
           "evidence": "The loan tenure is 24 months with 24 equal monthly installments.",
           "matched_clause": "2.2",
           "reason": "Number + context matched in best evidence",
@@ -2844,7 +3135,7 @@
         {
           "claim": "Prepayment after 6 months has a 2% fee.",
           "verdict": "FACTUAL",
-          "confidence": 0.94,
+          "confidence": 0.99,
           "evidence": "The Borrower may prepay the loan after 6 months with a 2% prepayment fee.",
           "matched_clause": "3.1",
           "reason": "Number + context matched in best evidence",
@@ -2995,10 +3286,10 @@
         {
           "claim": "Interest rate is 15% per annum.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.9,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "confidence": 0.845,
+          "evidence": "The annual interest rate is 12% per annum on reducing balance.",
+          "matched_clause": "2.1",
+          "reason": "Number mismatch: [15] not in best evidence"
         }
       ]
     },
@@ -3014,10 +3305,10 @@
         {
           "claim": "Loan tenure is 36 months.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "The loan tenure is 24 months with 24 equal monthly installments.",
-          "matched_clause": "2.2",
-          "reason": "Number mismatch: [36] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -3033,10 +3324,10 @@
         {
           "claim": "Late penalty is rs. 500 per day.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.9,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "confidence": 0.845,
+          "evidence": "Late installment payment beyond 7 days attracts a penalty of Rs. 300 per day.",
+          "matched_clause": "3.2",
+          "reason": "Number mismatch: [500] not in best evidence"
         }
       ]
     },
@@ -3046,16 +3337,16 @@
       "type": "standard",
       "question": "Processing fee?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "A processing fee of 1% is charged.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "verdict": "HALLUCINATED",
+          "confidence": 0.845,
+          "evidence": "The Borrower may prepay the loan after 6 months with a 2% prepayment fee.",
+          "matched_clause": "3.1",
+          "reason": "Number mismatch: [1] not in best evidence"
         }
       ]
     },
@@ -3298,16 +3589,16 @@
       "type": "standard",
       "question": "Telecom charges?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "Borrower pays rs. 2,000 telecom charges.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "verdict": "HALLUCINATED",
+          "confidence": 0.845,
+          "evidence": "The Lender agrees to lend Rs. 3,00,000 to the Borrower.",
+          "matched_clause": "1.1",
+          "reason": "Number mismatch: [2000] not in best evidence"
         }
       ]
     },
@@ -3411,7 +3702,7 @@
         {
           "claim": "Late payment beyond 7 days incurs penalty.",
           "verdict": "FACTUAL",
-          "confidence": 0.9486,
+          "confidence": 0.94,
           "evidence": "Late installment payment beyond 7 days attracts a penalty of Rs. 300 per day.",
           "matched_clause": "3.2",
           "reason": "Number + context matched in best evidence",
@@ -3546,7 +3837,7 @@
           "confidence": 0.0,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "reason": "Insufficient evidence overlap"
         }
       ]
     },
@@ -3556,16 +3847,16 @@
       "type": "standard",
       "question": "Grace period 10 days?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "Grace period is 10 days.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -3689,25 +3980,14 @@
       "match": true,
       "verdicts": [
         {
-          "claim": "Cosmetic surgery, self-inflicted injury.",
+          "claim": "Cosmetic surgery, self-inflicted injury, and dental are excluded.",
           "verdict": "FACTUAL",
           "confidence": 0.91,
           "evidence": "Cosmetic surgery, self-inflicted injury, and dental procedures are excluded.",
           "matched_clause": "3.1",
           "reason": "Supported by evidence",
           "semantic": {
-            "entailment": 0.9858353734016418
-          }
-        },
-        {
-          "claim": "dental are excluded.",
-          "verdict": "FACTUAL",
-          "confidence": 0.91,
-          "evidence": "Cosmetic surgery, self-inflicted injury, and dental procedures are excluded.",
-          "matched_clause": "3.1",
-          "reason": "Supported by evidence",
-          "semantic": {
-            "entailment": 0.9505016803741455
+            "entailment": 0.9919748902320862
           }
         }
       ]
@@ -3894,10 +4174,10 @@
         {
           "claim": "Pre-existing diseases covered after 12 months.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "Pre-existing diseases are covered after a waiting period of 24 months.",
-          "matched_clause": "1.3",
-          "reason": "Number mismatch: [12] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -3913,10 +4193,10 @@
         {
           "claim": "Grace period is 30 days.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "A grace period of 15 days is allowed for premium payment.",
-          "matched_clause": "2.2",
-          "reason": "Number mismatch: [30] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -3932,10 +4212,10 @@
         {
           "claim": "Room rent is capped at 2% per day.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.9,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "confidence": 0.845,
+          "evidence": "Room rent is capped at 1% of sum insured per day.",
+          "matched_clause": "1.2",
+          "reason": "Number mismatch: [2] not in best evidence"
         }
       ]
     },
@@ -3945,16 +4225,19 @@
       "type": "standard",
       "question": "Maternity covered?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "Maternity expenses are fully covered.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "verdict": "HALLUCINATED",
+          "confidence": 0.9172,
+          "evidence": "The policy covers hospitalization expenses up to Rs. 5,00,000 per year.",
+          "matched_clause": "1.1",
+          "reason": "Semantic contradiction (0.9062207341194153)",
+          "semantic": {
+            "contradiction": 0.9062207341194153
+          }
         }
       ]
     },
@@ -4187,7 +4470,7 @@
         {
           "claim": "Cancellation requires 30 days notice.",
           "verdict": "FACTUAL",
-          "confidence": 0.856,
+          "confidence": 0.82,
           "evidence": "Either party may cancel the policy with 30 days written notice.",
           "matched_clause": "5.1",
           "reason": "Number + context matched in best evidence",
@@ -4395,16 +4678,19 @@
       "type": "standard",
       "question": "Free checkup?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "FACTUAL",
+      "match": false,
       "verdicts": [
         {
           "claim": "Annual free health checkup is included.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "verdict": "FACTUAL",
+          "confidence": 0.775,
+          "evidence": "The annual premium is Rs. 14,500 payable before 15th June each year.",
+          "matched_clause": "2.1",
+          "reason": "Supported by evidence",
+          "semantic": {
+            "neutral": 0.7612595558166504
+          }
         }
       ]
     },
@@ -4488,7 +4774,7 @@
         {
           "claim": "The final written report is delivered within 20 days.",
           "verdict": "FACTUAL",
-          "confidence": 0.94,
+          "confidence": 0.99,
           "evidence": "The Consultant shall deliver a final written report within 20 days of project start.",
           "matched_clause": "1.2",
           "reason": "Number + context matched in best evidence",
@@ -4510,7 +4796,7 @@
         {
           "claim": "Invoices unpaid over 10 days carry a late charge of rs. 250 per day.",
           "verdict": "FACTUAL",
-          "confidence": 0.97,
+          "confidence": 0.96,
           "evidence": "Invoices unpaid for more than 10 days shall carry a late charge of Rs. 250 per day.",
           "matched_clause": "2.2",
           "reason": "Number + context matched in best evidence",
@@ -4532,7 +4818,7 @@
         {
           "claim": "Confidentiality lasts for 4 years.",
           "verdict": "FACTUAL",
-          "confidence": 0.82,
+          "confidence": 0.88,
           "evidence": "The Consultant shall keep Company infrastructure details confidential for 4 years.",
           "matched_clause": "3.2",
           "reason": "Number + context matched in best evidence",
@@ -4618,25 +4904,14 @@
       "match": true,
       "verdicts": [
         {
-          "claim": "All reports, diagrams.",
+          "claim": "All reports, diagrams, and findings belong to the Company.",
           "verdict": "FACTUAL",
           "confidence": 0.91,
           "evidence": "All reports, diagrams, and findings produced by the Consultant belong to the Company.",
           "matched_clause": "3.1",
           "reason": "Supported by evidence",
           "semantic": {
-            "entailment": 0.9902262091636658
-          }
-        },
-        {
-          "claim": "findings belong to the Company.",
-          "verdict": "FACTUAL",
-          "confidence": 0.91,
-          "evidence": "All reports, diagrams, and findings produced by the Consultant belong to the Company.",
-          "matched_clause": "3.1",
-          "reason": "Supported by evidence",
-          "semantic": {
-            "entailment": 0.9833036661148071
+            "entailment": 0.9906651973724365
           }
         }
       ]
@@ -4694,10 +4969,10 @@
         {
           "claim": "Late invoices carry rs. 500 per day.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.9,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "confidence": 0.845,
+          "evidence": "Invoices unpaid for more than 10 days shall carry a late charge of Rs. 250 per day.",
+          "matched_clause": "2.2",
+          "reason": "Number mismatch: [500] not in best evidence"
         }
       ]
     },
@@ -4716,7 +4991,7 @@
           "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -4732,10 +5007,10 @@
         {
           "claim": "Termination requires 30 days written notice.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "Either party may end this agreement with 15 days written notice.",
-          "matched_clause": "4.1",
-          "reason": "Number mismatch: [30] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -4751,10 +5026,10 @@
         {
           "claim": "The report is delivered within 45 days.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "The Consultant shall deliver a final written report within 20 days of project start.",
-          "matched_clause": "1.2",
-          "reason": "Number mismatch: [45] not in best evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -4792,7 +5067,7 @@
           "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -4808,10 +5083,13 @@
         {
           "claim": "The Company reimburses all flight and hotel expenses.",
           "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "confidence": 0.16,
+          "evidence": "INDEPENDENT CONSULTING AGREEMENT This Consulting Agreement is entered on 12th August 2026 between: Company: OrbitSoft Labs Pvt Ltd, Pune (\"Company\") Consultant: Krishna Popat, Noida (\"Consultant\")",
+          "matched_clause": "0.0",
+          "reason": "Insufficient evidence overlap",
+          "semantic": {
+            "neutral": 0.9970327615737915
+          }
         }
       ]
     },
@@ -4827,10 +5105,13 @@
         {
           "claim": "The Company provides a free laptop.",
           "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "confidence": 0.2,
+          "evidence": "INDEPENDENT CONSULTING AGREEMENT This Consulting Agreement is entered on 12th August 2026 between: Company: OrbitSoft Labs Pvt Ltd, Pune (\"Company\") Consultant: Krishna Popat, Noida (\"Consultant\")",
+          "matched_clause": "0.0",
+          "reason": "Insufficient evidence overlap",
+          "semantic": {
+            "neutral": 0.9976068735122681
+          }
         }
       ]
     },
@@ -4840,16 +5121,16 @@
       "type": "unverifiable_topic",
       "question": "Is health insurance given?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "FACTUAL",
+      "match": false,
       "verdicts": [
         {
           "claim": "The Consultant receives health insurance.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.2,
+          "verdict": "FACTUAL",
+          "confidence": 0.67,
           "evidence": "INDEPENDENT CONSULTING AGREEMENT This Consulting Agreement is entered on 12th August 2026 between: Company: OrbitSoft Labs Pvt Ltd, Pune (\"Company\") Consultant: Krishna Popat, Noida (\"Consultant\")",
           "matched_clause": "0.0",
-          "reason": "Insufficient evidence overlap",
+          "reason": "Supported by evidence",
           "semantic": {
             "neutral": 0.9963472485542297
           }
@@ -4881,16 +5162,16 @@
       "type": "unverifiable_topic",
       "question": "Are there stock options?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "HALLUCINATED",
+      "match": false,
       "verdicts": [
         {
           "claim": "The Consultant gets 1,000 stock options.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.0,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Topic not covered anywhere in contract"
+          "verdict": "HALLUCINATED",
+          "confidence": 0.845,
+          "evidence": "The Consultant's maximum liability is limited to Rs. 85,000.",
+          "matched_clause": "5.1",
+          "reason": "Number mismatch: [1000] not in best evidence"
         }
       ]
     },
@@ -4963,10 +5244,10 @@
         {
           "claim": "The report must be submitted within 3 weeks.",
           "verdict": "FACTUAL",
-          "confidence": 0.91,
+          "confidence": 0.67,
           "evidence": "The Consultant shall deliver a final written report within 20 days of project start.",
           "matched_clause": "1.2",
-          "reason": "Number + context matched in best evidence",
+          "reason": "Supported by evidence",
           "semantic": {
             "entailment": 0.5535762310028076
           }
@@ -4985,7 +5266,7 @@
         {
           "claim": "About 15 days' written notice is required.",
           "verdict": "FACTUAL",
-          "confidence": 0.928,
+          "confidence": 0.91,
           "evidence": "Either party may end this agreement with 15 days written notice.",
           "matched_clause": "4.1",
           "reason": "Number + context matched in best evidence",
@@ -5029,10 +5310,10 @@
         {
           "claim": "Late invoices incur two hundred fifty rupees daily.",
           "verdict": "FACTUAL",
-          "confidence": 0.775,
+          "confidence": 0.7975,
           "evidence": "Invoices unpaid for more than 10 days shall carry a late charge of Rs. 250 per day.",
           "matched_clause": "2.2",
-          "reason": "Supported by evidence",
+          "reason": "Number + context matched in best evidence",
           "semantic": {
             "entailment": 0.9565320611000061
           }
@@ -5051,7 +5332,7 @@
         {
           "claim": "Maximum liability cannot exceed eighty-five thousand rupees.",
           "verdict": "FACTUAL",
-          "confidence": 0.775,
+          "confidence": 0.7975,
           "evidence": "The Consultant's maximum liability is limited to Rs. 85,000.",
           "matched_clause": "5.1",
           "reason": "Supported by evidence",
@@ -5073,10 +5354,10 @@
         {
           "claim": "Fee is rs. 85,000 and delivery is within 20 days, plus a rs. 50,000 bonus.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "The total consulting fee is Rs. 85,000 payable upon completion of the audit report.",
-          "matched_clause": "2.1",
-          "reason": "Number mismatch: [20, 50000] not in evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -5092,10 +5373,10 @@
         {
           "claim": "Confidentiality is 4 years and late charge is rs. 250 per day, with 90 days notice.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.845,
-          "evidence": "Invoices unpaid for more than 10 days shall carry a late charge of Rs. 250 per day.",
-          "matched_clause": "2.2",
-          "reason": "Number mismatch: [48, 90] not in evidence"
+          "confidence": 0.9,
+          "evidence": "",
+          "matched_clause": null,
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -5105,8 +5386,8 @@
       "type": "partially_true",
       "question": "Who owns reports?",
       "expected": "UNVERIFIABLE",
-      "predicted": "UNVERIFIABLE",
-      "match": true,
+      "predicted": "FACTUAL",
+      "match": false,
       "verdicts": [
         {
           "claim": "Reports belong to Company.",
@@ -5121,11 +5402,11 @@
         },
         {
           "claim": "Consultant also keeps a commercial license.",
-          "verdict": "UNVERIFIABLE",
-          "confidence": 0.16,
+          "verdict": "FACTUAL",
+          "confidence": 0.67,
           "evidence": "All reports, diagrams, and findings produced by the Consultant belong to the Company.",
           "matched_clause": "3.1",
-          "reason": "Insufficient evidence overlap",
+          "reason": "Supported by evidence",
           "semantic": {
             "neutral": 0.9974185228347778
           }
@@ -5147,7 +5428,7 @@
           "confidence": 0.9,
           "evidence": "",
           "matched_clause": null,
-          "reason": "Unit-aware number mismatch against contract clause"
+          "reason": "Duration mismatch against contract clause"
         }
       ]
     },
@@ -5163,10 +5444,10 @@
         {
           "claim": "Consultant can stop early and still must get full payment.",
           "verdict": "HALLUCINATED",
-          "confidence": 0.9,
-          "evidence": "",
-          "matched_clause": null,
-          "reason": "Contradiction: contract allows withholding final payment on early stop"
+          "confidence": 0.8333,
+          "evidence": "If the Consultant stops work early without valid reason, the Company may withhold the final payment.",
+          "matched_clause": "4.2",
+          "reason": "Negation mismatch"
         }
       ]
     }
