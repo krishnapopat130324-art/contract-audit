@@ -2,66 +2,56 @@
   {
     "clause_id": "0.0",
     "page": 1,
-    "text": "HEALTH INSURANCE POLICY AGREEMENT This Policy is issued on 1st June 2026 between: Insurer: SecureLife Insurance Co, Mumbai (\"Insurer\") Policyholder: Krishna Popat, Noida (\"Policyholder\")"
+    "text": "INDEPENDENT CONSULTING AGREEMENT This Consulting Agreement is entered on 12th August 2026 between: Company: OrbitSoft Labs Pvt Ltd, Pune (\"Company\") Consultant: Krishna Popat, Noida (\"Consultant\")"
   },
   {
     "clause_id": "1.1",
     "page": 1,
-    "text": "The policy covers hospitalization expenses up to Rs. 5,00,000 per year."
+    "text": "The Consultant shall provide cloud architecture review and security audit services."
   },
   {
     "clause_id": "1.2",
     "page": 1,
-    "text": "Room rent is capped at 1% of sum insured per day."
-  },
-  {
-    "clause_id": "1.3",
-    "page": 1,
-    "text": "Pre-existing diseases are covered after a waiting period of 24 months."
+    "text": "The Consultant shall deliver a final written report within 20 days of project start."
   },
   {
     "clause_id": "2.1",
     "page": 1,
-    "text": "The annual premium is Rs. 14,500 payable before 15th June each year."
+    "text": "The total consulting fee is Rs. 85,000 payable upon completion of the audit report."
   },
   {
     "clause_id": "2.2",
     "page": 1,
-    "text": "A grace period of 15 days is allowed for premium payment."
+    "text": "Invoices unpaid for more than 10 days shall carry a late charge of Rs. 250 per day."
   },
   {
     "clause_id": "3.1",
     "page": 1,
-    "text": "Cosmetic surgery, self-inflicted injury, and dental procedures are excluded."
+    "text": "All reports, diagrams, and findings produced by the Consultant belong to the Company."
   },
   {
     "clause_id": "3.2",
     "page": 1,
-    "text": "Treatment taken outside India is not covered."
+    "text": "The Consultant shall keep Company infrastructure details confidential for 4 years."
   },
   {
     "clause_id": "4.1",
     "page": 1,
-    "text": "Cashless claims require prior approval at network hospitals."
+    "text": "Either party may end this agreement with 15 days written notice."
   },
   {
     "clause_id": "4.2",
     "page": 1,
-    "text": "Reimbursement claims must be filed within 30 days of discharge."
+    "text": "If the Consultant stops work early without valid reason, the Company may withhold the final payment."
   },
   {
     "clause_id": "5.1",
     "page": 1,
-    "text": "Either party may cancel the policy with 30 days written notice."
-  },
-  {
-    "clause_id": "5.2",
-    "page": 1,
-    "text": "Premium refund is available only if no claim was made during the policy year."
+    "text": "The Consultant's maximum liability is limited to Rs. 85,000."
   },
   {
     "clause_id": "6.1",
     "page": 1,
-    "text": "Governed by Indian law; jurisdiction in Mumbai courts. Page 1"
+    "text": "Governed by Indian law; courts in Pune have exclusive jurisdiction. For the Company Signature: ______________________________ Name: __________________________________ Consultant Signature: ______________________________ Name: Krishna Popat Date: __________________________________"
   }
 ]

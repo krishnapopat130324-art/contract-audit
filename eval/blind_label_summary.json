@@ -1,0 +1,14 @@
+{
+  "total_claims": 20,
+  "agreement_count": 19,
+  "agreement_rate_%": 95.0,
+  "disagreements": [
+    {
+      "id": 12,
+      "claim": "The tenant must pay an extra Rs. 5,000 pet deposit.",
+      "rubric_label": "HALLUCINATED",
+      "blind_reviewer_label": "UNVERIFIABLE",
+      "why": "No pet clause exists in contract; invented money tied to existing deposit clause."
+    }
+  ]
+}

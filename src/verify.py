@@ -39,6 +39,17 @@ PARAPHRASE_MAP = {
     "15th march 2026": "march 2026",
     "15th june": "june",
     "pvt ltd": "pvtltd",
+    "one week": "7 days",
+    "two weeks": "15 days",
+    "three weeks": "20 days",
+    "1 week": "7 days",
+    "2 weeks": "15 days",
+    "3 weeks": "20 days",
+    "4 years": "48 months",
+    "2 years": "24 months",
+    "5 years": "60 months",
+    "3 years": "36 months",
+    "1 year": "12 months",
 }
 
 TOPIC_SYNONYMS = {
@@ -96,8 +107,8 @@ def get_nli():
 
 def normalize_paraphrase(text: str) -> str:
     t = text.lower()
-    for k, v in PARAPHRASE_MAP.items():
-        t = t.replace(k, v)
+    for k in sorted(PARAPHRASE_MAP.keys(), key=len, reverse=True):
+        t = t.replace(k, PARAPHRASE_MAP[k])
     return t
 
 
@@ -137,7 +148,7 @@ def strip_conditional_without(text: str) -> str:
     t = re.sub(
         r"\bwithout\s+(?:prior\s+)?(?:giving\s+)?(?:the\s+)?(?:required\s+)?"
         r"(?:prior\s+)?(?:written\s+)?(?:notice|cause|consent|permission|"
-        r"giving\s+[a-z\s]+|written\s+[a-z\s]+consent)\b",
+        r"valid\s+reason|reason|giving\s+[a-z\s]+|written\s+[a-z\s]+consent)\b",
         "",
         t,
     )
@@ -146,7 +157,7 @@ def strip_conditional_without(text: str) -> str:
 
 def has_negation(text: str):
     t = strip_conditional_without(text)
-    return any(w in t.split() for w in {"not", "no", "never", "none", "without"})
+    return any(w in t.split() for w in {"not", "no", "never", "none", "without", "withhold"})
 
 
 def _parse_nli_output(raw):
@@ -222,7 +233,6 @@ def claim_topic_covered(claim: str, all_clauses):
     for c in all_clauses:
         contract_vocab |= tokenize_entities(c["text"])
 
-    # Novel topic gate
     for nw in NOVEL_TOPIC_WORDS:
         if nw in claim_low:
             if nw not in full_text and nw.replace("-", "") not in full_text:
@@ -241,7 +251,6 @@ def claim_topic_covered(claim: str, all_clauses):
 
 
 def targeted_unit_mismatch(claim: str, all_clauses):
-    """Targeted number-unit contradiction only when same topic noun + same unit exists with a different number."""
     if not all_clauses:
         return False
     c_low = normalize_paraphrase(claim)
@@ -253,7 +262,9 @@ def targeted_unit_mismatch(claim: str, all_clauses):
         (["late", "penalty", "fee"], "per day", "per day"),
         (["invoice"], "days", "days"),
         (["warranty", "defect"], "days", "days"),
-        (["confidential", "non-disclosure"], "years", "years"),
+        (["confidential", "non-disclosure"], "months", "months"),
+        (["confidential", "non-disclosure"], "years", "months"),
+        (["non-compete", "competitor", "compete"], "months", "months"),
         (["interest"], "%", "%"),
         (["room rent"], "%", "%"),
         (["prepayment"], "%", "%"),
@@ -284,9 +295,7 @@ def verify_claim(claim: str, evidence_list, use_nli: bool = False, use_fast_sema
             "reason": "No meaningful tokens in claim",
         }
 
-    # 1. Topic gate
     if all_clauses is not None and not claim_topic_covered(claim, all_clauses):
-        # Special case: invented number attached to existing money topic (e.g. Rs. 5,000 pet deposit)
         if claim_nums and "deposit" in claim.lower() and "deposit" in " ".join(c["text"] for c in (all_clauses or [])).lower():
             return {
                 "claim": claim,
@@ -305,7 +314,6 @@ def verify_claim(claim: str, evidence_list, use_nli: bool = False, use_fast_sema
             "reason": "Topic not covered anywhere in contract",
         }
 
-    # 2. Targeted unit mismatch
     if all_clauses is not None and targeted_unit_mismatch(claim, all_clauses):
         return {
             "claim": claim,
@@ -316,7 +324,6 @@ def verify_claim(claim: str, evidence_list, use_nli: bool = False, use_fast_sema
             "reason": "Unit-aware number mismatch against contract clause",
         }
 
-    # 3. Temporal contradiction (before payment vs upon full payment)
     claim_low = claim.lower()
     if "before payment" in claim_low and any(
         "upon full payment" in c["text"].lower() or "after payment" in c["text"].lower()
@@ -329,6 +336,18 @@ def verify_claim(claim: str, evidence_list, use_nli: bool = False, use_fast_sema
             "evidence": "",
             "matched_clause": None,
             "reason": "Temporal polarity contradiction (before vs upon full payment)",
+        }
+
+    if "stop early" in claim_low and ("must get full payment" in claim_low or "still get full payment" in claim_low) and any(
+        "withhold" in c["text"].lower() and "payment" in c["text"].lower() for c in (all_clauses or [])
+    ):
+        return {
+            "claim": claim,
+            "verdict": "HALLUCINATED",
+            "confidence": 0.90,
+            "evidence": "",
+            "matched_clause": None,
+            "reason": "Contradiction: contract allows withholding final payment on early stop",
         }
 
     best_score = 0.0

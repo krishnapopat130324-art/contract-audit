@@ -8,9 +8,10 @@ sys.path.append(str(SRC_DIR))
 
 from retrieve import hybrid_search
 from decompose import fast_split_claims
-from verify import verify_claim, batch_nli_score, extract_numbers
+from verify import verify_claim, batch_nli_score
 
 TEST_SET = Path("eval/test_set.json")
+HELDOUT_SET = Path("eval/heldout_test_set.json")
 OUT = Path("eval/eval_results.json")
 
 
@@ -23,9 +24,24 @@ def load_clauses_for(contract_name: str):
         return json.load(f)
 
 
+def compute_class_prf(results):
+    classes = ["FACTUAL", "HALLUCINATED", "UNVERIFIABLE"]
+    metrics = {}
+    for cls in classes:
+        tp = sum(1 for r in results if r["expected"] == cls and r["predicted"] == cls)
+        fp = sum(1 for r in results if r["expected"] != cls and r["predicted"] == cls)
+        fn = sum(1 for r in results if r["expected"] == cls and r["predicted"] != cls)
+        prec = round(tp / max(tp + fp, 1) * 100, 1)
+        rec = round(tp / max(tp + fn, 1) * 100, 1)
+        f1 = round(2 * prec * rec / max(prec + rec, 1), 1) if (prec + rec) > 0 else 0.0
+        metrics[cls] = {"precision_%": prec, "recall_%": rec, "f1_%": f1, "support": tp + fn}
+    return metrics
+
+
 def run_mode(tests, cache, use_nli=False, use_fast_semantic=True):
     results = []
-    caught_halluc = total_halluc = correct_factual = total_factual = unverif_correct = total_unverif = 0
+    abstentions = 0
+    type_stats = {}
     start = time.time()
 
     for t in tests:
@@ -40,7 +56,6 @@ def run_mode(tests, cache, use_nli=False, use_fast_semantic=True):
         verdicts = []
 
         for c in claims:
-            # Use retrieved top clauses + preamble (0.0) so names/dates are always visible
             evidence_pool = list(top)
             for cl in clauses:
                 if cl["clause_id"] == "0.0" and cl not in evidence_pool:
@@ -97,25 +112,22 @@ def run_mode(tests, cache, use_nli=False, use_fast_semantic=True):
         else:
             pred = "FACTUAL"
 
+        if pred == "UNVERIFIABLE":
+            abstentions += 1
+
         expected = t["expected_verdict"]
         match = pred == expected
 
-        if expected == "HALLUCINATED":
-            total_halluc += 1
-            if pred == "HALLUCINATED":
-                caught_halluc += 1
-        elif expected == "FACTUAL":
-            total_factual += 1
-            if pred == "FACTUAL":
-                correct_factual += 1
-        elif expected == "UNVERIFIABLE":
-            total_unverif += 1
-            if pred == "UNVERIFIABLE":
-                unverif_correct += 1
+        ttype = t.get("type", "standard")
+        type_stats.setdefault(ttype, {"total": 0, "correct": 0})
+        type_stats[ttype]["total"] += 1
+        if match:
+            type_stats[ttype]["correct"] += 1
 
         results.append({
             "id": t["id"],
             "contract": cname,
+            "type": ttype,
             "question": t["question"],
             "expected": expected,
             "predicted": pred,
@@ -123,22 +135,25 @@ def run_mode(tests, cache, use_nli=False, use_fast_semantic=True):
             "verdicts": verdicts,
         })
 
-    elapsed = round(time.time() - start, 2)
-    accuracy = round(sum(r["match"] for r in results) / max(len(results), 1) * 100, 1)
-    catch_rate = round(caught_halluc / max(total_halluc, 1) * 100, 1)
-    factual_acc = round(correct_factual / max(total_factual, 1) * 100, 1)
-    unverif_acc = round(unverif_correct / max(total_unverif, 1) * 100, 1)
-    false_alarm = round((total_factual - correct_factual) / max(total_factual, 1) * 100, 1)
+    total = max(len(results), 1)
+    accuracy = round(sum(r["match"] for r in results) / total * 100, 1)
+    abstention_rate = round(abstentions / total * 100, 1)
+
+    per_type = {}
+    for k, v in type_stats.items():
+        per_type[k] = {
+            "total": v["total"],
+            "accuracy_%": round(v["correct"] / max(v["total"], 1) * 100, 1),
+        }
 
     summary = {
         "total_tests": len(tests),
         "contracts_tested": sorted(cache.keys()),
         "overall_verdict_accuracy_%": accuracy,
-        "hallucination_catch_rate_%": catch_rate,
-        "factual_accuracy_%": factual_acc,
-        "unverifiable_accuracy_%": unverif_acc,
-        "false_alarm_rate_on_factual_%": false_alarm,
-        "runtime_sec": elapsed,
+        "abstention_rate_%": abstention_rate,
+        "per_class_prf": compute_class_prf(results),
+        "per_type_breakdown": per_type,
+        "runtime_sec": round(time.time() - start, 2),
     }
     return summary, results
 
@@ -148,34 +163,50 @@ def main():
         tests = json.load(f)
 
     cache = {}
-    print("Running Fast Mode + Topic-Grounded Semantic Check on", len(tests), "tests...")
+    print("Running Fast Mode on 200 main tests...")
     fast_summary, fast_results = run_mode(tests, cache, use_nli=False, use_fast_semantic=True)
 
-    print("Running Deep NLI Mode (base DeBERTa) on 25 sample...")
-    nli_sample = tests[:25]
-    nli_summary, nli_results = run_mode(nli_sample, cache, use_nli=True, use_fast_semantic=False)
+    print("Running Deep NLI on stratified 25 sample...")
+    strat = (
+        [t for t in tests if t["expected_verdict"] == "FACTUAL"][:10]
+        + [t for t in tests if t["expected_verdict"] == "HALLUCINATED"][:8]
+        + [t for t in tests if t["expected_verdict"] == "UNVERIFIABLE"][:7]
+    )
+    nli_summary, _ = run_mode(strat, cache, use_nli=True, use_fast_semantic=False)
+
+    heldout_summary = None
+    heldout_results = []
+    if HELDOUT_SET.exists():
+        with open(HELDOUT_SET, "r", encoding="utf-8") as f:
+            heldout_tests = json.load(f)
+        print("Running Held-Out Unseen Contract Evaluation (contract6)...")
+        heldout_summary, heldout_results = run_mode(
+            heldout_tests, cache, use_nli=False, use_fast_semantic=True
+        )
 
     out = {
-        "fast_mode": fast_summary,
-        "nli_mode_sample25": nli_summary,
-        "failed_cases_fast": [r for r in fast_results if not r["match"]],
-        "details": fast_results,
+        "fast_mode_200": fast_summary,
+        "nli_mode_stratified_25": nli_summary,
+        "heldout_unseen_contract6": heldout_summary,
+        "failed_cases_main": [r for r in fast_results if not r["match"]],
+        "failed_cases_heldout": [r for r in heldout_results if not r["match"]],
+        "details_main": fast_results,
+        "details_heldout": heldout_results,
     }
 
-    print("\n=== FAST MODE SUMMARY ===")
-    for k, v in fast_summary.items():
-        print(f"{k}: {v}")
-    print("\n=== DEEP NLI SUMMARY (25 sample) ===")
-    for k, v in nli_summary.items():
-        print(f"{k}: {v}")
-    print("=========================\n")
+    print("\n=== FAST MODE SUMMARY (200 main) ===")
+    print(json.dumps(fast_summary, indent=2))
 
-    if out["failed_cases_fast"]:
-        print(f"Failed cases count: {len(out['failed_cases_fast'])}")
-        for fc in out["failed_cases_fast"][:10]:
-            print(f"  ID {fc['id']} ({fc['contract']}): EXP {fc['expected']} -> GOT {fc['predicted']}")
-    else:
-        print("Failed cases count: 0")
+    print("\n=== DEEP NLI SUMMARY (stratified 25) ===")
+    print(json.dumps(nli_summary, indent=2))
+
+    if heldout_summary:
+        print("\n=== HELD-OUT UNSEEN CONTRACT SUMMARY (contract6) ===")
+        print(json.dumps(heldout_summary, indent=2))
+
+    print("=========================\n")
+    print(f"Main failed cases: {len(out['failed_cases_main'])}")
+    print(f"Held-out failed cases: {len(out['failed_cases_heldout'])}")
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)

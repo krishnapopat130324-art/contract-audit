@@ -17,6 +17,11 @@ def fast_split_claims(answer: str):
             flags=re.IGNORECASE,
         )
 
+    # Split on sentence punctuation, newlines, semicolons, and compound "and also" / ", and "
+    protected = re.sub(r",\s+and\s+also\s+", ". ", protected, flags=re.IGNORECASE)
+    protected = re.sub(r",\s+and\s+", ". ", protected, flags=re.IGNORECASE)
+    protected = re.sub(r"\band\s+also\s+", ". ", protected, flags=re.IGNORECASE)
+
     parts = re.split(r"(?<=[.!?])\s+|\n+|;\s*", protected.strip())
     claims = []
     for p in parts:

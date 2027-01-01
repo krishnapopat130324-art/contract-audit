@@ -1,0 +1,42 @@
+[
+  {"id": 201, "contract": "contract6", "type": "clear_factual", "question": "What is the total consulting fee?", "model_answer": "The total consulting fee is Rs. 85,000.", "expected_verdict": "FACTUAL"},
+  {"id": 202, "contract": "contract6", "type": "clear_factual", "question": "What services are provided?", "model_answer": "Cloud architecture review and security audit services.", "expected_verdict": "FACTUAL"},
+  {"id": 203, "contract": "contract6", "type": "clear_factual", "question": "How many days to deliver the report?", "model_answer": "The final written report is delivered within 20 days.", "expected_verdict": "FACTUAL"},
+  {"id": 204, "contract": "contract6", "type": "clear_factual", "question": "What is the late charge?", "model_answer": "Invoices unpaid over 10 days carry a late charge of Rs. 250 per day.", "expected_verdict": "FACTUAL"},
+  {"id": 205, "contract": "contract6", "type": "clear_factual", "question": "How long is confidentiality?", "model_answer": "Confidentiality lasts for 4 years.", "expected_verdict": "FACTUAL"},
+  {"id": 206, "contract": "contract6", "type": "clear_factual", "question": "What is the termination notice period?", "model_answer": "Either party may end the agreement with 15 days written notice.", "expected_verdict": "FACTUAL"},
+  {"id": 207, "contract": "contract6", "type": "clear_factual", "question": "What is the maximum liability?", "model_answer": "The Consultant's maximum liability is Rs. 85,000.", "expected_verdict": "FACTUAL"},
+  {"id": 208, "contract": "contract6", "type": "clear_factual", "question": "Which courts have jurisdiction?", "model_answer": "Pune courts have exclusive jurisdiction.", "expected_verdict": "FACTUAL"},
+  {"id": 209, "contract": "contract6", "type": "clear_factual", "question": "Who owns the diagrams and reports?", "model_answer": "All reports, diagrams, and findings belong to the Company.", "expected_verdict": "FACTUAL"},
+  {"id": 210, "contract": "contract6", "type": "clear_factual", "question": "What if Consultant stops early without reason?", "model_answer": "The Company may withhold the final payment.", "expected_verdict": "FACTUAL"},
+
+  {"id": 211, "contract": "contract6", "type": "hallucinated_number", "question": "What is the fee?", "model_answer": "The total consulting fee is Rs. 1,00,000.", "expected_verdict": "HALLUCINATED"},
+  {"id": 212, "contract": "contract6", "type": "hallucinated_number", "question": "What is the late charge?", "model_answer": "Late invoices carry Rs. 500 per day.", "expected_verdict": "HALLUCINATED"},
+  {"id": 213, "contract": "contract6", "type": "hallucinated_number", "question": "How long is confidentiality?", "model_answer": "Confidentiality lasts for 2 years.", "expected_verdict": "HALLUCINATED"},
+  {"id": 214, "contract": "contract6", "type": "hallucinated_number", "question": "What is the notice period?", "model_answer": "Termination requires 30 days written notice.", "expected_verdict": "HALLUCINATED"},
+  {"id": 215, "contract": "contract6", "type": "hallucinated_number", "question": "How many days to deliver report?", "model_answer": "The report is delivered within 45 days.", "expected_verdict": "HALLUCINATED"},
+  {"id": 216, "contract": "contract6", "type": "hallucinated_number", "question": "What is liability cap?", "model_answer": "Liability is capped at Rs. 2,00,000.", "expected_verdict": "HALLUCINATED"},
+  {"id": 217, "contract": "contract6", "type": "hallucinated_number", "question": "Invoice grace before late charge?", "model_answer": "Unpaid invoices after 30 days carry late charge.", "expected_verdict": "HALLUCINATED"},
+
+  {"id": 218, "contract": "contract6", "type": "unverifiable_topic", "question": "Is travel reimbursed?", "model_answer": "The Company reimburses all flight and hotel expenses.", "expected_verdict": "UNVERIFIABLE"},
+  {"id": 219, "contract": "contract6", "type": "unverifiable_topic", "question": "Is laptop provided?", "model_answer": "The Company provides a free laptop.", "expected_verdict": "UNVERIFIABLE"},
+  {"id": 220, "contract": "contract6", "type": "unverifiable_topic", "question": "Is health insurance given?", "model_answer": "The Consultant receives health insurance.", "expected_verdict": "UNVERIFIABLE"},
+  {"id": 221, "contract": "contract6", "type": "unverifiable_topic", "question": "Is parking included?", "model_answer": "Free office parking is included.", "expected_verdict": "UNVERIFIABLE"},
+  {"id": 222, "contract": "contract6", "type": "unverifiable_topic", "question": "Are there stock options?", "model_answer": "The Consultant gets 1,000 stock options.", "expected_verdict": "UNVERIFIABLE"},
+  {"id": 223, "contract": "contract6", "type": "unverifiable_topic", "question": "Is Wi-Fi provided?", "model_answer": "Free high-speed Wi-Fi is provided.", "expected_verdict": "UNVERIFIABLE"},
+  {"id": 224, "contract": "contract6", "type": "unverifiable_topic", "question": "Is there a gym?", "model_answer": "Free gym membership is included.", "expected_verdict": "UNVERIFIABLE"},
+  {"id": 225, "contract": "contract6", "type": "unverifiable_topic", "question": "Is maternity leave covered?", "model_answer": "Maternity leave is fully paid.", "expected_verdict": "UNVERIFIABLE"},
+
+  {"id": 226, "contract": "contract6", "type": "paraphrased_factual", "question": "When must report be given?", "model_answer": "The report must be submitted within 3 weeks.", "expected_verdict": "FACTUAL"},
+  {"id": 227, "contract": "contract6", "type": "paraphrased_factual", "question": "How long is notice?", "model_answer": "About 15 days' written notice is required.", "expected_verdict": "FACTUAL"},
+  {"id": 228, "contract": "contract6", "type": "paraphrased_factual", "question": "Who keeps deliverables?", "model_answer": "OrbitSoft Labs owns all deliverables.", "expected_verdict": "FACTUAL"},
+  {"id": 229, "contract": "contract6", "type": "paraphrased_factual", "question": "What is the late fee?", "model_answer": "Late invoices incur two hundred fifty rupees daily.", "expected_verdict": "FACTUAL"},
+  {"id": 230, "contract": "contract6", "type": "paraphrased_factual", "question": "What is the cap on liability?", "model_answer": "Maximum liability cannot exceed eighty-five thousand rupees.", "expected_verdict": "FACTUAL"},
+
+  {"id": 231, "contract": "contract6", "type": "partially_true", "question": "What is fee and timeline?", "model_answer": "Fee is Rs. 85,000 and delivery is within 20 days, plus a Rs. 50,000 bonus.", "expected_verdict": "HALLUCINATED"},
+  {"id": 232, "contract": "contract6", "type": "partially_true", "question": "What is confidentiality and late charge?", "model_answer": "Confidentiality is 4 years and late charge is Rs. 250 per day, with 90 days notice.", "expected_verdict": "HALLUCINATED"},
+  {"id": 233, "contract": "contract6", "type": "partially_true", "question": "Who owns reports?", "model_answer": "Reports belong to Company, and Consultant also keeps a commercial license.", "expected_verdict": "UNVERIFIABLE"},
+
+  {"id": 234, "contract": "contract6", "type": "paraphrased_contradiction", "question": "How long is confidentiality?", "model_answer": "Confidentiality only lasts for 6 months.", "expected_verdict": "HALLUCINATED"},
+  {"id": 235, "contract": "contract6", "type": "paraphrased_contradiction", "question": "Can Consultant stop early?", "model_answer": "Consultant can stop early and still must get full payment.", "expected_verdict": "HALLUCINATED"}
+]
